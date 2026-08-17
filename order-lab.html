@@ -226,7 +226,17 @@
     display:inline-block; margin-top:5px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--amber);
     background:var(--amber-dim); border:1px solid rgba(240,168,58,0.3); border-radius:5px; padding:2px 6px;
   }
+  .combo-mon.lead{background:rgba(69,217,196,0.06); margin:0 -8px; padding:8px; border-radius:8px; border-bottom-color:transparent;}
+  .lead-badge{
+    display:inline-block; font-family:'Orbitron',sans-serif; font-size:9px; color:#04211d; letter-spacing:0.05em;
+    background:var(--teal); border-radius:4px; padding:1px 5px; vertical-align:middle; margin-left:5px;
+  }
+  .combo-lead-tag{
+    display:inline-block; margin-top:5px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--teal);
+    background:rgba(69,217,196,0.1); border:1px solid rgba(69,217,196,0.35); border-radius:5px; padding:2px 6px;
+  }
   .combo-meta{font-size:11px; color:var(--muted); margin-top:10px; font-family:'JetBrains Mono',monospace; line-height:1.5;}
+  .combo-meta b{color:var(--teal);}
   @media(max-width:720px){ .combo-grid{grid-template-columns:1fr;} }
 
   .threat-card{
@@ -309,6 +319,11 @@
   .pchip:hover{border-color:var(--teal);}
   .pchip.active{background:var(--teal-dim); border-color:var(--teal); color:var(--teal);}
   .pchip.shake{animation:shake .35s;}
+  .pchip-order{
+    display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; margin-right:5px;
+    border-radius:50%; background:var(--teal); color:var(--bg); font-family:'JetBrains Mono',monospace;
+    font-size:9.5px; font-weight:700; vertical-align:-2px;
+  }
 
   /* switch panel */
   .switch-callout{
@@ -629,7 +644,7 @@ const DEX = [
 ["Whiscash","메깅","Water","Ground",60],["Corphish","가재군","Water",null,35],["Crawdaunt","가재장군","Water","Dark",55],
 ["Baltoy","오뚝군","Ground","Psychic",55],["Claydol","점토도리","Ground","Psychic",75],["Lileep","릴링","Rock","Grass",23],
 ["Cradily","릴리요","Rock","Grass",43],["Anorith","아노딥스","Rock","Bug",75],["Armaldo","아말도","Rock","Bug",45],
-["Feebas","빈티나","Water",null,80],["Milotic","밀로틱","Water",null,81],["Castform","캐스퐁","Normal",null,70],
+["Feebas","빈티나","Water",null,80],["Milotic","밀로틱","Water",null,81],["Castform","캐스퐁","Normal",null,70],["Castform-Sunny","캐스퐁 태양의 모습","Fire",null,70],["Castform-Rainy","캐스퐁 빗방울의 모습","Water",null,70],["Castform-Snowy","캐스퐁 설운의 모습","Ice",null,70],
 ["Kecleon","켈리몬","Normal",null,40],["Shuppet","어둠대신","Ghost",null,45],["Banette","다크펫","Ghost",null,65],
 ["Duskull","해골몽","Ghost",null,25],["Dusclops","미라몽","Ghost",null,25],["Tropius","트로피우스","Grass","Flying",51],
 ["Chimecho","치렁","Psychic",null,65],["Absol","앱솔","Dark",null,75],["Wynaut","마자","Psychic",null,23],
@@ -672,7 +687,9 @@ const DEX = [
 ["Yanmega","메가자리","Bug","Flying",95],["Leafeon","리피아","Grass",null,95],["Glaceon","글레이시아","Ice",null,65],
 ["Gliscor","글라이온","Ground","Flying",95],["Mamoswine","맘모꾸리","Ice","Ground",80],["Porygon-Z","폴리곤Z","Normal",null,90],
 ["Gallade","엘레이드","Psychic","Fighting",80],["Probopass","대코파스","Rock","Steel",40],["Dusknoir","야느와르몽","Ghost",null,45],
-["Froslass","눈여아","Ice","Ghost",110],["Rotom","로토무","Electric","Ghost",91],["Uxie","유크시","Psychic",null,95],
+["Froslass","눈여아","Ice","Ghost",110],["Rotom","로토무","Electric","Ghost",91],
+["Rotom-Wash","워시로토무","Electric","Water",86],["Rotom-Heat","히트로토무","Electric","Fire",86],["Rotom-Frost","프로스트로토무","Electric","Ice",86],["Rotom-Fan","스핀로토무","Electric","Flying",86],["Rotom-Mow","커트로토무","Electric","Grass",86],
+["Uxie","유크시","Psychic",null,95],
 ["Mesprit","엠라이트","Psychic",null,80],["Azelf","아그놈","Psychic",null,115],["Dialga","디아루가","Steel","Dragon",90],
 ["Palkia","펄기아","Water","Dragon",100],["Heatran","히드런","Fire","Steel",77],["Regigigas","레지기가스","Normal",null,100],
 ["Giratina","기라티나","Ghost","Dragon",90],["Cresselia","크레세리아","Psychic",null,85],["Phione","피오네","Water",null,80],
@@ -761,7 +778,7 @@ const DEX = [
 ["Grubbin","턱지충이","Bug",null,46],["Charjabug","전지충이","Bug","Electric",36],["Vikavolt","투구뿌논","Bug","Electric",43],
 ["Crabrawler","오기지게","Fighting",null,63],["Crabominable","모단단게","Fighting","Ice",43],["Oricorio","춤추새","Fire","Flying",93],
 ["Cutiefly","에블리","Bug","Fairy",84],["Ribombee","에리본","Bug","Fairy",124],["Rockruff","암멍이","Rock",null,60],
-["Lycanroc","루가루암","Rock",null,112],["Wishiwashi","약어리","Water",null,40],["Mareanie","시마사리","Poison","Water",45],
+["Lycanroc","루가루암","Rock",null,112],["Lycanroc-Dusk","루가루암 황혼의 모습","Rock",null,110],["Lycanroc-Midnight","루가루암 한밤중의 모습","Rock",null,82],["Wishiwashi","약어리","Water",null,40],["Mareanie","시마사리","Poison","Water",45],
 ["Toxapex","더시마사리","Poison","Water",35],["Mudbray","머드나기","Ground",null,45],["Mudsdale","만마드","Ground",null,35],
 ["Dewpider","물거미","Water","Bug",27],["Araquanid","깨비물거미","Water","Bug",42],["Fomantis","짜랑랑","Grass",null,35],
 ["Lurantis","라란티스","Grass",null,45],["Morelull","자마슈","Grass","Fairy",15],["Shiinotic","마셰이드","Grass","Fairy",30],
@@ -1110,6 +1127,7 @@ const ABILITY_DB = {"Venusaur":[{s:"chlorophyll",ko:"엽록소",h:true,p:74.1},{
 "Gallade":[{s:"sharpness",ko:"예리함",h:false,p:99.8},{s:"steadfast",ko:"불굴의마음",h:false,p:0.1},{s:"justified",ko:"정의의마음",h:true,p:0.1}],
 "Froslass":[{s:"cursed-body",ko:"저주받은바디",h:true,p:100.0},{s:"snow-cloak",ko:"눈숨기",h:false,p:null}],
 "Rotom":[{s:"levitate",ko:"부유",h:false,p:100.0}],
+"Rotom-Wash":[{s:"levitate",ko:"부유",h:false,p:100.0}],"Rotom-Heat":[{s:"levitate",ko:"부유",h:false,p:100.0}],"Rotom-Frost":[{s:"levitate",ko:"부유",h:false,p:100.0}],"Rotom-Fan":[{s:"levitate",ko:"부유",h:false,p:100.0}],"Rotom-Mow":[{s:"levitate",ko:"부유",h:false,p:100.0}],
 "Serperior":[{s:"contrary",ko:"심술꾸러기",h:true,p:99.8},{s:"overgrow",ko:"심록",h:false,p:0.2}],
 "Emboar":[{s:"reckless",ko:"이판사판",h:true,p:95.2},{s:"blaze",ko:"맹화",h:false,p:4.8}],
 "Samurott":[{s:"torrent",ko:"급류",h:false,p:99.1},{s:"shell-armor",ko:"조가비갑옷",h:true,p:0.9}],
@@ -1176,6 +1194,7 @@ const ABILITY_DB = {"Venusaur":[{s:"chlorophyll",ko:"엽록소",h:true,p:74.1},{
 "Toucannon":[{s:"skill-link",ko:"스킬링크",h:false,p:96.2},{s:"keen-eye",ko:"날카로운눈",h:false,p:2.6},{s:"sheer-force",ko:"우격다짐",h:true,p:1.2}],
 "Crabominable":[{s:"iron-fist",ko:"철주먹",h:false,p:98.0},{s:"hyper-cutter",ko:"괴력집게",h:false,p:2.0},{s:"anger-point",ko:"분노의경혈",h:true,p:0.0}],
 "Lycanroc":[{s:"steadfast",ko:"불굴의마음",h:true,p:89.6},{s:"sand-rush",ko:"모래헤치기",h:false,p:6.9},{s:"keen-eye",ko:"날카로운눈",h:false,p:3.5}],
+"Lycanroc-Dusk":[{s:"tough-claws",ko:"단단한발톱",h:false,p:100.0}],"Lycanroc-Midnight":[{s:"no-guard",ko:"노가드",h:true,p:100.0},{s:"vital-spirit",ko:"의기양양",h:false,p:0.0},{s:"keen-eye",ko:"날카로운눈",h:false,p:0.0}],
 "Toxapex":[{s:"regenerator",ko:"재생력",h:true,p:99.2},{s:"merciless",ko:"무도한행동",h:false,p:0.8},{s:"limber",ko:"유연",h:false,p:0.1}],
 "Mudsdale":[{s:"stamina",ko:"지구력",h:false,p:99.9},{s:"own-tempo",ko:"마이페이스",h:false,p:0.1},{s:"inner-focus",ko:"정신력",h:true,p:0.0}],
 "Araquanid":[{s:"water-bubble",ko:"수포",h:false,p:99.4},{s:"water-absorb",ko:"저수",h:true,p:0.6}],
@@ -1296,6 +1315,11 @@ const ITEM_DB = {
 "Gallade":[{s:"scope-lens",ko:"초점렌즈",p:21.6},{s:"choice-scarf",ko:"구애스카프",p:15.9},{s:"assault-vest",ko:"돌격조끼",p:15.0},{s:"life-orb",ko:"생명의구슬",p:9.2},{s:"choice-band",ko:"구애머리띠",p:8.7},{s:"sitrus-berry",ko:"자뭉열매",p:7.9},{s:"metronome",ko:"메트로놈",p:4.9},{s:"razor-claw",ko:"예리한손톱",p:4.8}],
 "Froslass":[{s:"focus-sash",ko:"기합의띠",p:95.2},{s:"colbur-berry",ko:"마코열매",p:1.8},{s:"sitrus-berry",ko:"자뭉열매",p:1.4},{s:"choice-band",ko:"구애머리띠",p:1.3},{s:"heavy-duty-boots",ko:"통굽부츠",p:0.1}],
 "Rotom":[{s:"heavy-duty-boots",ko:"통굽부츠",p:85.9},{s:"leftovers",ko:"먹다남은음식",p:10.5},{s:"colbur-berry",ko:"마코열매",p:3.4},{s:"choice-specs",ko:"구애안경",p:0.1}],
+"Rotom-Wash":[{s:"leftovers",ko:"먹다남은음식",p:52.4},{s:"choice-scarf",ko:"구애스카프",p:15.4},{s:"light-clay",ko:"빛의점토",p:11.9},{s:"rocky-helmet",ko:"울퉁불퉁멧",p:9.7},{s:"red-card",ko:"레드카드",p:5.9},{s:"terrain-extender",ko:"그라운드코트",p:2.1},{s:"heavy-duty-boots",ko:"통굽부츠",p:0.9},{s:"choice-specs",ko:"구애안경",p:0.5}],
+"Rotom-Heat":[{s:"heavy-duty-boots",ko:"통굽부츠",p:68.8},{s:"choice-scarf",ko:"구애스카프",p:24.0},{s:"leftovers",ko:"먹다남은음식",p:3.6},{s:"choice-specs",ko:"구애안경",p:2.8},{s:"passho-berry",ko:"꼬시개열매",p:0.7}],
+"Rotom-Frost":[{s:"heavy-duty-boots",ko:"통굽부츠",p:83.1},{s:"leftovers",ko:"먹다남은음식",p:15.4},{s:"life-orb",ko:"생명의구슬",p:0.6},{s:"choice-scarf",ko:"구애스카프",p:0.6},{s:"choice-specs",ko:"구애안경",p:0.3}],
+"Rotom-Fan":[{s:"heavy-duty-boots",ko:"통굽부츠",p:66.9},{s:"rocky-helmet",ko:"울퉁불퉁멧",p:33.1}],
+"Rotom-Mow":[{s:"leftovers",ko:"먹다남은음식",p:51.4},{s:"choice-scarf",ko:"구애스카프",p:42.6},{s:"sitrus-berry",ko:"자뭉열매",p:5.8},{s:"choice-specs",ko:"구애안경",p:0.1}],
 "Serperior":[{s:"leftovers",ko:"먹다남은음식",p:55.2},{s:"choice-scarf",ko:"구애스카프",p:11.3},{s:"light-clay",ko:"빛의점토",p:10.2},{s:"heavy-duty-boots",ko:"통굽부츠",p:7.1},{s:"choice-specs",ko:"구애안경",p:5.3},{s:"miracle-seed",ko:"기적의씨",p:4.9},{s:"life-orb",ko:"생명의구슬",p:2.1},{s:"leppa-berry",ko:"과사열매",p:1.3}],
 "Emboar":[{s:"muscle-band",ko:"힘의머리띠",p:54.7},{s:"choice-scarf",ko:"구애스카프",p:26.6},{s:"heavy-duty-boots",ko:"통굽부츠",p:6.6},{s:"choice-band",ko:"구애머리띠",p:4.9},{s:"assault-vest",ko:"돌격조끼",p:3.7},{s:"life-orb",ko:"생명의구슬",p:1.9},{s:"blunder-policy",ko:"허탕보험",p:1.4}],
 "Samurott":[{s:"assault-vest",ko:"돌격조끼",p:28.7},{s:"splash-plate",ko:"물방울플레이트",p:21.1},{s:"choice-specs",ko:"구애안경",p:16.9},{s:"life-orb",ko:"생명의구슬",p:16.7},{s:"choice-scarf",ko:"구애스카프",p:13.8},{s:"rocky-helmet",ko:"울퉁불퉁멧",p:1.1},{s:"wide-lens",ko:"광각렌즈",p:0.5},{s:"zoom-lens",ko:"포커스렌즈",p:0.4}],
@@ -1334,6 +1358,8 @@ const ITEM_DB = {
 "Toucannon":[{s:"assault-vest",ko:"돌격조끼",p:70.5},{s:"heavy-duty-boots",ko:"통굽부츠",p:25.9},{s:"leftovers",ko:"먹다남은음식",p:2.6},{s:"choice-band",ko:"구애머리띠",p:0.5},{s:"life-orb",ko:"생명의구슬",p:0.2},{s:"metronome",ko:"메트로놈",p:0.2}],
 "Crabominable":[{s:"choice-band",ko:"구애머리띠",p:61.0},{s:"life-orb",ko:"생명의구슬",p:23.6},{s:"leftovers",ko:"먹다남은음식",p:8.3},{s:"punching-glove",ko:"펀치글러브",p:6.8},{s:"choice-scarf",ko:"구애스카프",p:0.4}],
 "Lycanroc":[{s:"focus-sash",ko:"기합의띠",p:80.1},{s:"loaded-dice",ko:"속임수주사위",p:19.3},{s:"life-orb",ko:"생명의구슬",p:0.3},{s:"choice-band",ko:"구애머리띠",p:0.2}],
+"Lycanroc-Dusk":[{s:"choice-band",ko:"구애머리띠",p:54.7},{s:"life-orb",ko:"생명의구슬",p:29.8},{s:"focus-sash",ko:"기합의띠",p:11.8},{s:"stone-plate",ko:"암석플레이트",p:2.3},{s:"expert-belt",ko:"달인의띠",p:1.1},{s:"loaded-dice",ko:"속임수주사위",p:0.1},{s:"assault-vest",ko:"돌격조끼",p:0.1},{s:"choice-scarf",ko:"구애스카프",p:0.1}],
+"Lycanroc-Midnight":[{s:"life-orb",ko:"생명의구슬",p:98.2},{s:"assault-vest",ko:"돌격조끼",p:1.4},{s:"choice-scarf",ko:"구애스카프",p:0.4}],
 "Toxapex":[{s:"heavy-duty-boots",ko:"통굽부츠",p:45.8},{s:"rocky-helmet",ko:"울퉁불퉁멧",p:23.9},{s:"leftovers",ko:"먹다남은음식",p:9.8},{s:"eject-button",ko:"탈출버튼",p:8.6},{s:"black-sludge",ko:"검은오물",p:5.9},{s:"assault-vest",ko:"돌격조끼",p:2.3},{s:"mental-herb",ko:"멘탈허브",p:1.2},{s:"shed-shell",ko:"아름다운허물",p:0.8}],
 "Mudsdale":[{s:"leftovers",ko:"먹다남은음식",p:90.9},{s:"rocky-helmet",ko:"울퉁불퉁멧",p:5.1},{s:"choice-band",ko:"구애머리띠",p:2.1},{s:"assault-vest",ko:"돌격조끼",p:1.6},{s:"soft-sand",ko:"부드러운모래",p:0.1}],
 "Araquanid":[{s:"custap-berry",ko:"애슈열매",p:33.2},{s:"focus-sash",ko:"기합의띠",p:29.9},{s:"leftovers",ko:"먹다남은음식",p:12.6},{s:"choice-band",ko:"구애머리띠",p:11.0},{s:"red-card",ko:"레드카드",p:3.1},{s:"heavy-duty-boots",ko:"통굽부츠",p:2.6},{s:"assault-vest",ko:"돌격조끼",p:2.5},{s:"mental-herb",ko:"멘탈허브",p:1.6}],
@@ -2012,6 +2038,11 @@ const LEARNSET = {"Venusaur":["swords-dance","body-slam","double-edge","roar","h
 "Gallade":["fire-punch","ice-punch","thunder-punch","swords-dance","mega-kick","body-slam","disable","hyper-beam","low-kick","thunderbolt","thunder-wave","earthquake","psychic","hypnosis","agility","night-shade","double-team","confuse-ray","light-screen","reflect","rest","rock-slide","substitute","thief","snore","reversal","protect","destiny-bond","icy-wind","endure","charm","mean-look","sleep-talk","safeguard","pain-split","encore","rain-dance","sunny-day","psych-up","shadow-ball","future-sight","will-o-wisp","memento","facade","focus-punch","taunt","helping-hand","trick","brick-break","knock-off","skill-swap","imprison","hyper-voice","rock-tomb","aerial-ace","bulk-up","calm-mind","leaf-blade","feint","close-combat","fling","aura-sphere","poison-jab","night-slash","air-slash","x-scissor","drain-punch","vacuum-wave","focus-blast","energy-ball","giga-impact","shadow-claw","shadow-sneak","psycho-cut","zen-headbutt","trick-room","stone-edge","grass-knot","charge-beam","wide-guard","wonder-room","psyshock","magic-room","low-sweep","round","stored-power","quick-guard","heal-pulse","hex","bulldoze","sacred-sword","draining-kiss","misty-terrain","mystical-fire","dazzling-gleam","solar-blade","throat-chop","psychic-terrain","life-dew","expanding-force","coaching","triple-axel","aqua-cutter","alluring-voice","upper-hand"],
 "Froslass":["ice-punch","body-slam","bite","disable","ice-beam","blizzard","hyper-beam","thunderbolt","thunder-wave","thunder","psychic","night-shade","double-team","confuse-ray","light-screen","haze","reflect","rest","substitute","snore","curse","spite","protect","scary-face","spikes","destiny-bond","icy-wind","endure","charm","sleep-talk","safeguard","pain-split","rain-dance","crunch","psych-up","shadow-ball","will-o-wisp","facade","taunt","helping-hand","trick","imprison","weather-ball","fake-tears","icicle-spear","block","water-pulse","payback","fling","switcheroo","giga-impact","nasty-plot","avalanche","ice-shard","ice-fang","round","hex","frost-breath","icicle-crash","phantom-force","draining-kiss","aurora-veil","poltergeist","triple-axel","ice-spinner","snowscape","trailblaze","chilling-water"],
 "Rotom":["thunderbolt","thunder-wave","thunder","night-shade","double-team","confuse-ray","light-screen","reflect","rest","substitute","thief","snore","spite","protect","endure","sleep-talk","pain-split","rain-dance","sunny-day","shadow-ball","uproar","will-o-wisp","facade","charge","helping-hand","trick","hyper-voice","dark-pulse","nasty-plot","discharge","charge-beam","electro-ball","foul-play","round","stored-power","hex","volt-switch","electroweb","eerie-impulse","electric-terrain","rising-voltage","poltergeist"],
+"Rotom-Wash":["ally-switch","charge","charge-beam","confuse-ray","dark-pulse","defog","discharge","double-team","eerie-impulse","electric-terrain","electro-ball","electroweb","endure","facade","foul-play","helping-hand","hex","hydro-pump","hyper-voice","light-screen","mud-slap","nasty-plot","night-shade","pain-split","poltergeist","protect","psych-up","rain-dance","reflect","rest","rising-voltage","round","shadow-ball","sleep-talk","snore","spite","stored-power","substitute","sucker-punch","sunny-day","swagger","thief","thunder","thunder-wave","thunderbolt","toxic","trick","uproar","volt-switch","will-o-wisp"],
+"Rotom-Heat":["ally-switch","charge","charge-beam","confuse-ray","dark-pulse","defog","discharge","double-team","eerie-impulse","electric-terrain","electro-ball","electroweb","endure","facade","foul-play","helping-hand","hex","hyper-voice","light-screen","mud-slap","nasty-plot","night-shade","overheat","pain-split","poltergeist","protect","psych-up","rain-dance","reflect","rest","rising-voltage","round","shadow-ball","sleep-talk","snore","spite","stored-power","substitute","sucker-punch","sunny-day","swagger","thief","thunder","thunder-wave","thunderbolt","toxic","trick","uproar","volt-switch","will-o-wisp"],
+"Rotom-Frost":["ally-switch","blizzard","charge","charge-beam","confuse-ray","dark-pulse","defog","discharge","double-team","eerie-impulse","electric-terrain","electro-ball","electroweb","endure","facade","foul-play","helping-hand","hex","hyper-voice","light-screen","mud-slap","nasty-plot","night-shade","pain-split","poltergeist","protect","psych-up","rain-dance","reflect","rest","rising-voltage","round","shadow-ball","sleep-talk","snore","spite","stored-power","substitute","sucker-punch","sunny-day","swagger","thief","thunder","thunder-wave","thunderbolt","toxic","trick","uproar","volt-switch","will-o-wisp"],
+"Rotom-Fan":["air-slash","ally-switch","charge","charge-beam","confuse-ray","dark-pulse","defog","discharge","double-team","eerie-impulse","electric-terrain","electro-ball","electroweb","endure","facade","foul-play","helping-hand","hex","hyper-voice","light-screen","mud-slap","nasty-plot","night-shade","pain-split","poltergeist","protect","psych-up","rain-dance","reflect","rest","rising-voltage","round","shadow-ball","sleep-talk","snore","spite","stored-power","substitute","sucker-punch","sunny-day","swagger","thief","thunder","thunder-wave","thunderbolt","toxic","trick","uproar","volt-switch","will-o-wisp"],
+"Rotom-Mow":["ally-switch","charge","charge-beam","confuse-ray","dark-pulse","defog","discharge","double-team","eerie-impulse","electric-terrain","electro-ball","electroweb","endure","facade","foul-play","helping-hand","hex","hyper-voice","leaf-storm","light-screen","mud-slap","nasty-plot","night-shade","pain-split","poltergeist","protect","psych-up","rain-dance","reflect","rest","rising-voltage","round","shadow-ball","sleep-talk","snore","spite","stored-power","substitute","sucker-punch","sunny-day","swagger","thief","thunder","thunder-wave","thunderbolt","toxic","trick","uproar","volt-switch","will-o-wisp"],
 "Serperior":["swords-dance","body-slam","wrap","double-edge","hyper-beam","leech-seed","growth","solar-beam","light-screen","reflect","glare","rest","substitute","snore","protect","scary-face","outrage","giga-drain","endure","mean-look","attract","sleep-talk","sweet-scent","iron-tail","synthesis","sunny-day","mirror-coat","facade","taunt","helping-hand","knock-off","bullet-seed","aerial-ace","frenzy-plant","calm-mind","leaf-blade","gastro-acid","seed-bomb","dragon-pulse","energy-ball","giga-impact","leaf-storm","grass-knot","coil","round","dragon-tail","petal-blizzard","grassy-terrain","brutal-swing","breaking-swipe","scale-shot","grassy-glide","trailblaze"],
 "Emboar":["fire-punch","thunder-punch","body-slam","thrash","double-edge","roar","flamethrower","hyper-beam","low-kick","solar-beam","fire-spin","earthquake","dig","focus-energy","fire-blast","rest","rock-slide","substitute","snore","curse","reversal","protect","scary-face","mud-slap","endure","sleep-talk","iron-tail","sunny-day","heat-wave","will-o-wisp","facade","focus-punch","taunt","helping-hand","superpower","brick-break","yawn","knock-off","endeavor","blast-burn","overheat","rock-tomb","bulk-up","hammer-arm","gyro-ball","close-combat","assurance","fling","sucker-punch","flare-blitz","poison-jab","drain-punch","focus-blast","giga-impact","zen-headbutt","iron-head","stone-edge","grass-knot","head-smash","smack-down","storm-throw","heavy-slam","flame-charge","low-sweep","round","scald","bulldoze","wild-charge","heat-crash","high-horsepower","solar-blade","burn-up","stomping-tantrum","body-press","coaching","scorching-sands","trailblaze","hard-press","temper-flare"],
 "Samurott":["swords-dance","body-slam","hydro-pump","surf","ice-beam","blizzard","hyper-beam","dig","screech","focus-energy","waterfall","rest","substitute","thief","snore","protect","scary-face","icy-wind","detect","endure","sleep-talk","megahorn","encore","iron-tail","rain-dance","whirlpool","facade","taunt","helping-hand","superpower","brick-break","knock-off","dive","hydro-cannon","aerial-ace","water-pulse","assurance","fling","copycat","night-slash","aqua-tail","air-slash","x-scissor","vacuum-wave","giga-impact","avalanche","grass-knot","aqua-jet","soak","round","bulldoze","drill-run","sacred-sword","razor-shell","smart-strike","liquidation","flip-turn","snowscape","chilling-water","aqua-cutter","upper-hand"],
@@ -2077,6 +2108,8 @@ const LEARNSET = {"Venusaur":["swords-dance","body-slam","double-edge","roar","h
 "Toucannon":["swords-dance","fly","hyper-beam","drill-peck","screech","sky-attack","rest","substitute","thief","snore","protect","scary-face","endure","steel-wing","attract","sleep-talk","encore","sunny-day","psych-up","uproar","heat-wave","facade","helping-hand","brick-break","knock-off","endeavor","feather-dance","hyper-voice","air-cutter","overheat","bullet-seed","aerial-ace","rock-blast","roost","pluck","tailwind","u-turn","seed-bomb","air-slash","brave-bird","giga-impact","flash-cannon","gunk-shot","smack-down","flame-charge","round","acrobatics","hurricane","boomburst","throat-chop","beak-blast","dual-wingbeat","temper-flare"],
 "Crabominable":["ice-punch","thunder-punch","body-slam","ice-beam","blizzard","hyper-beam","earthquake","dig","amnesia","crabhammer","rest","rock-slide","substitute","thief","snore","reversal","protect","mach-punch","scary-face","mud-slap","icy-wind","endure","swagger","sleep-talk","dynamic-punch","rain-dance","sunny-day","facade","focus-punch","helping-hand","superpower","brick-break","knock-off","endeavor","rock-tomb","icicle-spear","iron-defense","bulk-up","mud-shot","close-combat","payback","fling","drain-punch","focus-blast","giga-impact","avalanche","zen-headbutt","gunk-shot","iron-head","wide-guard","round","bulldoze","ice-hammer","brutal-swing","stomping-tantrum","liquidation","body-press","coaching","ice-spinner","snowscape","chilling-water","hard-press","upper-hand"],
 "Lycanroc":["swords-dance","body-slam","thrash","double-edge","bite","roar","dig","agility","quick-attack","double-team","rest","rock-slide","substitute","snore","protect","scary-face","mud-slap","sandstorm","endure","charm","sleep-talk","iron-tail","sunny-day","crunch","facade","taunt","helping-hand","brick-break","endeavor","hyper-voice","rock-tomb","iron-defense","howl","bulk-up","rock-blast","close-combat","assurance","last-resort","sucker-punch","earth-power","giga-impact","thunder-fang","fire-fang","zen-headbutt","iron-head","stone-edge","stealth-rock","round","quick-guard","bulldoze","drill-run","tail-slap","snarl","play-rough","psychic-fangs","stomping-tantrum","accelerock","trailblaze"],
+"Lycanroc-Dusk":["accelerock","attract","bite","body-slam","brick-break","bulk-up","bulldoze","charm","close-combat","counter","covet","crunch","crush-claw","dig","double-edge","double-team","drill-run","earth-power","endeavor","endure","facade","fire-fang","focus-energy","giga-impact","helping-hand","howl","hyper-voice","iron-defense","iron-head","iron-tail","last-resort","mud-slap","outrage","play-rough","protect","psychic-fangs","quick-attack","quick-guard","rest","reversal","roar","rock-blast","rock-polish","rock-slide","rock-tomb","round","sandstorm","scary-face","sleep-talk","snarl","snore","stealth-rock","stomping-tantrum","stone-edge","substitute","sucker-punch","swagger","swords-dance","tail-slap","taunt","thrash","throat-chop","thunder-fang","toxic","trailblaze","zen-headbutt"],
+"Lycanroc-Midnight":["attract","bite","body-slam","brick-break","bulk-up","bulldoze","charm","close-combat","counter","covet","crunch","dig","double-edge","double-team","earth-power","endeavor","endure","facade","fire-fang","fire-punch","fling","focus-punch","foul-play","giga-impact","helping-hand","howl","hyper-voice","iron-defense","iron-head","iron-tail","knock-off","lash-out","last-resort","low-sweep","mega-kick","mud-slap","outrage","payback","play-rough","protect","psychic-fangs","rest","reversal","roar","rock-blast","rock-polish","rock-slide","rock-tomb","round","sandstorm","scary-face","shadow-claw","sleep-talk","snarl","snore","stealth-rock","stomping-tantrum","stone-edge","substitute","sucker-punch","sunny-day","swagger","swords-dance","taunt","thrash","throat-chop","thunder-fang","thunder-punch","toxic","trailblaze","upper-hand","uproar","zen-headbutt"],
 "Toxapex":["body-slam","pin-missile","bite","hydro-pump","surf","ice-beam","blizzard","hyper-beam","toxic","recover","light-screen","haze","rest","substitute","snore","protect","scary-face","sludge-bomb","icy-wind","endure","sleep-talk","pain-split","rain-dance","stockpile","spit-up","swallow","facade","muddy-water","iron-defense","mud-shot","water-pulse","payback","toxic-spikes","poison-jab","giga-impact","cross-poison","gunk-shot","wide-guard","venoshock","smack-down","sludge-wave","acid-spray","round","hex","infestation","baneful-bunker","lunge","liquidation","ice-spinner","pounce","chilling-water"],
 "Mudsdale":["mega-kick","body-slam","double-edge","roar","hyper-beam","low-kick","counter","earthquake","fissure","rest","rock-slide","substitute","snore","curse","protect","scary-face","mud-slap","sandstorm","endure","sleep-talk","sunny-day","facade","superpower","endeavor","rock-tomb","sand-tomb","iron-defense","mud-shot","close-combat","payback","focus-blast","earth-power","giga-impact","iron-head","stone-edge","stealth-rock","smack-down","heavy-slam","low-sweep","round","bulldoze","high-horsepower","stomping-tantrum","body-press","lash-out"],
 "Araquanid":["body-slam","bite","hydro-pump","surf","ice-beam","blizzard","hyper-beam","reflect","waterfall","leech-life","rest","substitute","snore","protect","scary-face","icy-wind","giga-drain","endure","attract","sleep-talk","rain-dance","crunch","mirror-coat","stockpile","spit-up","facade","endeavor","dive","iron-defense","water-pulse","aqua-ring","poison-jab","x-scissor","bug-buzz","giga-impact","bug-bite","wide-guard","power-split","wonder-room","magic-room","soak","entrainment","round","sticky-web","infestation","lunge","liquidation","skitter-smack","pounce","trailblaze","chilling-water"],
@@ -2219,6 +2252,7 @@ const BASE_STATS = {"Venusaur":[80,82,83,100,100,80],
 "Gallade":[68,125,65,65,115,80],
 "Froslass":[70,80,70,80,70,110],
 "Rotom":[50,50,77,95,77,91],
+"Rotom-Wash":[50,65,107,105,107,86],"Rotom-Heat":[50,65,107,105,107,86],"Rotom-Frost":[50,65,107,105,107,86],"Rotom-Fan":[50,65,107,105,107,86],"Rotom-Mow":[50,65,107,105,107,86],
 "Serperior":[75,75,95,75,95,113],
 "Emboar":[110,123,65,100,65,65],
 "Samurott":[95,100,85,108,70,70],
@@ -2285,6 +2319,7 @@ const BASE_STATS = {"Venusaur":[80,82,83,100,100,80],
 "Toucannon":[80,120,75,75,75,60],
 "Crabominable":[97,132,77,62,67,43],
 "Lycanroc":[75,115,65,55,65,112],
+"Lycanroc-Dusk":[75,117,65,55,65,110],"Lycanroc-Midnight":[85,115,75,55,75,82],
 "Toxapex":[50,63,152,53,142,35],
 "Mudsdale":[100,125,100,55,85,35],
 "Araquanid":[68,70,92,50,132,42],
@@ -2459,6 +2494,7 @@ const TOP_SPREAD = {"Kingambit":{n:"Adamant",e:[0,252,4,0,0,252]},
 "Zoroark":{n:"Naive",e:[0,4,0,252,0,252]},
 "Victreebel":{n:"Lonely",e:[0,252,0,4,0,252]},
 "Lycanroc":{n:"Jolly",e:[0,212,0,0,44,252]},
+"Lycanroc-Dusk":{n:"Adamant",e:[4,252,0,0,0,252]},"Lycanroc-Midnight":{n:"Jolly",e:[0,252,0,0,4,252]},
 "Malamar":{n:"Careful",e:[252,0,0,0,232,24]},
 "Heracross":{n:"Jolly",e:[0,252,0,0,4,252]},
 "Froslass":{n:"Timid",e:[0,0,0,252,4,252]},
@@ -2472,6 +2508,7 @@ const TOP_SPREAD = {"Kingambit":{n:"Adamant",e:[0,252,4,0,0,252]},
 "Altaria":{n:"Careful",e:[252,0,224,0,16,16]},
 "Meowstic":{n:"Timid",e:[0,0,0,252,0,252]},
 "Rotom":{n:"Timid",e:[0,0,0,252,4,252]},
+"Rotom-Wash":{n:"Bold",e:[252,0,212,0,0,44]},"Rotom-Heat":{n:"Calm",e:[252,0,4,0,252,0]},"Rotom-Frost":{n:"Calm",e:[252,0,4,0,204,48]},"Rotom-Fan":{n:"Bold",e:[252,0,192,0,0,64]},"Rotom-Mow":{n:"Timid",e:[0,0,0,252,4,252]},
 "Tauros":{n:"Jolly",e:[0,252,0,0,4,252]},
 "Flareon":{n:"Adamant",e:[252,252,4,0,0,0]},
 "Eelektross":{n:"Impish",e:[252,4,252,0,0,0]},
@@ -2622,6 +2659,8 @@ const TEAMMATE_DB = {"Kingambit":[{m:"Glimmora",p:10.26},{m:"Hatterene",p:8.35},
 "Delphox":[{m:"Mudsdale",p:11.74},{m:"Zoroark",p:8.06},{m:"Toxicroak",p:7.38},{m:"Milotic",p:6.39},{m:"Florges",p:4.82},{m:"Tauros",p:4.7},{m:"Qwilfish",p:4.5},{m:"Malamar",p:4.4},{m:"Grimmsnarl",p:4.4},{m:"Golurk",p:3.29},{m:"Rhyperior",p:3.26},{m:"Dragalge",p:2.63},{m:"Overqwil",p:2.44},{m:"Venusaur",p:2.32},{m:"Emboar",p:2.25},{m:"Froslass",p:2.0},{m:"Rotom",p:1.79},{m:"Lycanroc",p:1.61},{m:"Ditto",p:1.51},{m:"Tsareena",p:1.19},{m:"Goodra",p:1.18},{m:"Basculegion",p:1.13},{m:"Sandaconda",p:1.06},{m:"Bellibolt",p:0.96},{m:"Salazzle",p:0.96},{m:"Sableye",p:0.93},{m:"Passimian",p:0.93},{m:"Klefki",p:0.86},{m:"Reuniclus",p:0.84},{m:"Staraptor",p:0.82},{m:"Sceptile",p:0.8},{m:"Samurott",p:0.76},{m:"Scrafty",p:0.7},{m:"Espeon",p:0.62},{m:"Luxray",p:0.49},{m:"Medicham",p:0.49},{m:"Skarmory",p:0.35},{m:"Serperior",p:0.34},{m:"Arcanine",p:0.33},{m:"Tinkaton",p:0.3},{m:"Jolteon",p:0.27},{m:"Greninja",p:0.26},{m:"Eelektross",p:0.26},{m:"Ariados",p:0.21},{m:"Excadrill",p:0.2},{m:"Spiritomb",p:0.18},{m:"Krookodile",p:0.17},{m:"Whimsicott",p:0.16},{m:"Arbok",p:0.16},{m:"Beartic",p:0.15},{m:"Torkoal",p:0.14},{m:"Mimikyu",p:0.13},{m:"Weavile",p:0.13},{m:"Chesnaught",p:0.12},{m:"Toxapex",p:0.12},{m:"Avalugg",p:0.11},{m:"Slowbro",p:0.1},{m:"Noivern",p:0.09},{m:"Snorlax",p:0.09},{m:"Swampert",p:0.08}],
 "Zoroark":[{m:"Qwilfish",p:13.49},{m:"Passimian",p:9.91},{m:"Mudsdale",p:9.7},{m:"Golurk",p:6.35},{m:"Milotic",p:5.54},{m:"Florges",p:4.96},{m:"Delphox",p:3.92},{m:"Rhyperior",p:3.63},{m:"Eelektross",p:3.62},{m:"Arcanine",p:3.18},{m:"Toxicroak",p:3.17},{m:"Sandaconda",p:3.17},{m:"Emboar",p:3.02},{m:"Snorlax",p:2.92},{m:"Venusaur",p:2.77},{m:"Grimmsnarl",p:1.88},{m:"Orthworm",p:1.74},{m:"Salazzle",p:1.3},{m:"Sableye",p:1.08},{m:"Alcremie",p:1.03},{m:"Froslass",p:0.91},{m:"Bastiodon",p:0.77},{m:"Infernape",p:0.72},{m:"Espeon",p:0.7},{m:"Swampert",p:0.69},{m:"Lycanroc",p:0.63},{m:"Goodra",p:0.62},{m:"Whimsicott",p:0.57},{m:"Appletun",p:0.56},{m:"Chesnaught",p:0.5},{m:"Bellibolt",p:0.47},{m:"Farigiraf",p:0.42},{m:"Decidueye",p:0.41},{m:"Tsareena",p:0.39},{m:"Basculegion",p:0.37},{m:"Avalugg",p:0.35},{m:"Overqwil",p:0.32},{m:"Noivern",p:0.29},{m:"Talonflame",p:0.28},{m:"Staraptor",p:0.28},{m:"Empoleon",p:0.27},{m:"Araquanid",p:0.26},{m:"Trevenant",p:0.26},{m:"Sceptile",p:0.22},{m:"Rotom",p:0.22},{m:"Leafeon",p:0.19},{m:"Chandelure",p:0.13},{m:"Gallade",p:0.12},{m:"Klefki",p:0.12},{m:"Luxray",p:0.11},{m:"Ditto",p:0.1},{m:"Incineroar",p:0.09},{m:"Skarmory",p:0.08},{m:"Vaporeon",p:0.08},{m:"Jolteon",p:0.08},{m:"Kleavor",p:0.08},{m:"Heracross",p:0.07},{m:"Vileplume",p:0.07},{m:"Reuniclus",p:0.06},{m:"Sinistcha",p:0.06}],
 "Victreebel":[{m:"Ninetales",p:42.26},{m:"Torkoal",p:29.67},{m:"Venusaur",p:3.64},{m:"Arcanine",p:3.3},{m:"Charizard",p:2.54},{m:"Leafeon",p:2.26},{m:"Jolteon",p:2.13},{m:"Florges",p:1.56},{m:"Skarmory",p:1.48},{m:"Slowbro",p:1.48},{m:"Whimsicott",p:1.08},{m:"Scovillain",p:0.82},{m:"Krookodile",p:0.77},{m:"Milotic",p:0.75},{m:"Sylveon",p:0.75},{m:"Scrafty",p:0.75},{m:"Metagross",p:0.53},{m:"Sinistcha",p:0.49},{m:"Araquanid",p:0.47},{m:"Passimian",p:0.47},{m:"Vileplume",p:0.27},{m:"Tyranitar",p:0.24},{m:"Delphox",p:0.24},{m:"Weavile",p:0.24},{m:"Meowstic",p:0.22},{m:"Raichu",p:0.17},{m:"Sableye",p:0.17},{m:"Swampert",p:0.1},{m:"Basculegion",p:0.1},{m:"Annihilape",p:0.1},{m:"Malamar",p:0.09},{m:"Clefable",p:0.09},{m:"Greninja",p:0.09},{m:"Talonflame",p:0.09},{m:"Torterra",p:0.08},{m:"Snorlax",p:0.06},{m:"Bellibolt",p:0.05},{m:"Gardevoir",p:0.05},{m:"Forretress",p:0.05},{m:"Espeon",p:0.04},{m:"Incineroar",p:0.04},{m:"Rampardos",p:0.03},{m:"Qwilfish",p:0.02},{m:"Chandelure",p:0.02},{m:"Klefki",p:0.02},{m:"Mudsdale",p:0.01},{m:"Farigiraf",p:0.01},{m:"Dragapult",p:0.01},{m:"Scizor",p:0.01},{m:"Kleavor",p:0.01},{m:"Medicham",p:0.01},{m:"Ariados",p:0.01},{m:"Zoroark",p:0.01},{m:"Heracross",p:0.01},{m:"Reuniclus",p:0.01},{m:"Mimikyu",p:0.0},{m:"Arbok",p:0.0},{m:"Morpeko",p:0.0},{m:"Corviknight",p:0.0},{m:"Grimmsnarl",p:0.0}],
+"Lycanroc-Dusk":[{m:"Gholdengo",p:26.45},{m:"Ting-Lu",p:22.86},{m:"Weezing-Galar",p:15.86},{m:"Samurott-Hisui",p:15.17},{m:"Pecharunt",p:14.58},{m:"Moltres",p:13.99},{m:"Ogerpon-Wellspring",p:13.95},{m:"Iron Treads",p:13.6},{m:"Corviknight",p:12.23},{m:"Iron Valiant",p:12.1},{m:"Zamazenta",p:10.95},{m:"Darkrai",p:10.7},{m:"Glimmora",p:9.23},{m:"Spidops",p:9.06},{m:"Zarude",p:8.98},{m:"Tornadus-Therian",p:8.97},{m:"Scizor",p:8.74},{m:"Ogerpon",p:8.28},{m:"Great Tusk",p:8.13},{m:"Maushold",p:7.84},{m:"Volcanion",p:7.81},{m:"Alomomola",p:7.12},{m:"Rillaboom",p:6.95},{m:"Hatterene",p:6.45},{m:"Raging Bolt",p:6.18},{m:"Clefable",p:6.08},{m:"Dragapult",p:5.78},{m:"Slither Wing",p:5.65},{m:"Landorus-Therian",p:5.59},{m:"Primarina",p:5.37},{m:"Enamorus",p:5.02},{m:"Dragonite",p:4.65},{m:"Chesnaught",p:4.43},{m:"Kingambit",p:3.68},{m:"Scrafty",p:2.87},{m:"Walking Wake",p:2.81},{m:"Armarouge",p:2.74},{m:"Cyclizar",p:2.74},{m:"Krookodile",p:2.73},{m:"Azelf",p:2.73},{m:"Tyranitar",p:2.55},{m:"Excadrill",p:2.54},{m:"Araquanid",p:2.49},{m:"Ceruledge",p:2.27},{m:"Iron Crown",p:2.08},{m:"Slowking-Galar",p:2.01},{m:"Gliscor",p:1.88},{m:"Cinderace",p:1.86},{m:"Lokix",p:1.82},{m:"Polteageist",p:1.37},{m:"Kleavor",p:1.33},{m:"Jirachi",p:1.2},{m:"Tinkaton",p:1.19},{m:"Greninja",p:1.14},{m:"Skeledirge",p:0.94},{m:"Hawlucha",p:0.89},{m:"Meowscarada",p:0.88},{m:"Ribombee",p:0.85},{m:"Kommo-o",p:0.83},{m:"Lucario",p:0.62}],
+"Lycanroc-Midnight":[{m:"Rotom-Mow",p:0.37},{m:"Grimmsnarl",p:0.37},{m:"Araquanid",p:0.37},{m:"Qwilfish",p:0.37},{m:"Typhlosion-Hisui",p:0.37},{m:"Galvantula",p:0.01},{m:"Cramorant",p:0.01},{m:"Hoopa",p:0.01},{m:"Smeargle",p:0.01},{m:"Toucannon",p:0.01},{m:"Golurk",p:0.0},{m:"Salazzle",p:0.0},{m:"Tatsugiri",p:0.0},{m:"Sawsbuck",p:0.0},{m:"Charizard",p:0.0},{m:"Sandslash-Alola",p:0.0},{m:"Bombirdier",p:0.0},{m:"Palossand",p:0.0},{m:"Venusaur",p:0.0},{m:"Lanturn",p:0.0},{m:"Whimsicott",p:0.0},{m:"Rhydon",p:0.0},{m:"Florges",p:0.0},{m:"Heracross",p:0.0},{m:"Lilligant",p:0.0},{m:"Mismagius",p:0.0},{m:"Minior",p:0.0},{m:"Sneasel-Hisui",p:0.0},{m:"Slowbro-Galar",p:0.0},{m:"Mesprit",p:0.0},{m:"Wo-Chien",p:0.0},{m:"Hitmonlee",p:0.0},{m:"Hitmonchan",p:0.0},{m:"Chansey",p:0.0},{m:"Pawmot",p:0.0},{m:"Banette",p:0.0},{m:"Abomasnow",p:0.0},{m:"Dugtrio-Alola",p:0.0},{m:"Pyroar",p:0.0},{m:"Raichu",p:0.0},{m:"Hariyama",p:0.0},{m:"Braviary-Hisui",p:0.0},{m:"Emboar",p:0.0},{m:"Decidueye-Hisui",p:0.0},{m:"Rotom-Heat",p:0.0},{m:"Milotic",p:0.0},{m:"Bruxish",p:0.0},{m:"Typhlosion",p:0.0},{m:"Vikavolt",p:0.0},{m:"Amoonguss",p:0.0},{m:"Drifblim",p:0.0},{m:"Toedscruel",p:0.0},{m:"Avalugg-Hisui",p:0.0},{m:"Floatzel",p:0.0},{m:"Zoroark",p:0.0},{m:"Delphox",p:0.0}],
 "Lycanroc":[{m:"Mimikyu",p:15.56},{m:"Krookodile",p:11.64},{m:"Gengar",p:9.88},{m:"Armarouge",p:9.48},{m:"Feraligatr",p:6.09},{m:"Torterra",p:4.54},{m:"Golurk",p:3.58},{m:"Gallade",p:3.18},{m:"Salazzle",p:2.86},{m:"Staraptor",p:2.67},{m:"Venusaur",p:2.27},{m:"Delphox",p:2.26},{m:"Sandaconda",p:1.9},{m:"Maushold",p:1.73},{m:"Zoroark",p:1.72},{m:"Florges",p:1.7},{m:"Toxicroak",p:1.34},{m:"Froslass",p:1.19},{m:"Morpeko",p:1.17},{m:"Milotic",p:1.17},{m:"Qwilfish",p:0.88},{m:"Grimmsnarl",p:0.83},{m:"Vaporeon",p:0.74},{m:"Excadrill",p:0.72},{m:"Skeledirge",p:0.72},{m:"Espeon",p:0.72},{m:"Heracross",p:0.68},{m:"Arcanine",p:0.59},{m:"Chandelure",p:0.56},{m:"Tsareena",p:0.55},{m:"Lucario",p:0.54},{m:"Reuniclus",p:0.54},{m:"Noivern",p:0.53},{m:"Hippowdon",p:0.47},{m:"Trevenant",p:0.4},{m:"Bellibolt",p:0.34},{m:"Talonflame",p:0.3},{m:"Decidueye",p:0.29},{m:"Greninja",p:0.28},{m:"Sinistcha",p:0.28},{m:"Toxapex",p:0.24},{m:"Forretress",p:0.2},{m:"Goodra",p:0.18},{m:"Charizard",p:0.16},{m:"Emboar",p:0.16},{m:"Araquanid",p:0.15},{m:"Beartic",p:0.14},{m:"Abomasnow",p:0.14},{m:"Slowbro",p:0.14},{m:"Whimsicott",p:0.12},{m:"Scovillain",p:0.12},{m:"Hatterene",p:0.08},{m:"Rampardos",p:0.08},{m:"Incineroar",p:0.08},{m:"Scrafty",p:0.08},{m:"Mudsdale",p:0.07},{m:"Umbreon",p:0.07},{m:"Tyranitar",p:0.06},{m:"Politoed",p:0.05},{m:"Infernape",p:0.05}],
 "Malamar":[{m:"Mudsdale",p:25.73},{m:"Arcanine",p:18.38},{m:"Salazzle",p:12.64},{m:"Delphox",p:9.0},{m:"Milotic",p:5.77},{m:"Houndoom",p:4.45},{m:"Alcremie",p:3.04},{m:"Florges",p:2.78},{m:"Passimian",p:1.8},{m:"Sceptile",p:1.78},{m:"Snorlax",p:1.31},{m:"Whimsicott",p:1.29},{m:"Ampharos",p:1.22},{m:"Golurk",p:1.0},{m:"Trevenant",p:0.83},{m:"Grimmsnarl",p:0.77},{m:"Ninetales",p:0.62},{m:"Scovillain",p:0.61},{m:"Maushold",p:0.56},{m:"Greninja",p:0.45},{m:"Falinks",p:0.35},{m:"Espeon",p:0.32},{m:"Sableye",p:0.27},{m:"Bellibolt",p:0.25},{m:"Kleavor",p:0.24},{m:"Excadrill",p:0.23},{m:"Abomasnow",p:0.22},{m:"Qwilfish",p:0.22},{m:"Jolteon",p:0.21},{m:"Chesnaught",p:0.2},{m:"Skarmory",p:0.16},{m:"Morpeko",p:0.15},{m:"Blastoise",p:0.15},{m:"Sylveon",p:0.14},{m:"Slowbro",p:0.14},{m:"Hippowdon",p:0.13},{m:"Avalugg",p:0.13},{m:"Hydreigon",p:0.13},{m:"Empoleon",p:0.1},{m:"Medicham",p:0.1},{m:"Araquanid",p:0.09},{m:"Rampardos",p:0.09},{m:"Typhlosion",p:0.09},{m:"Chandelure",p:0.09},{m:"Talonflame",p:0.09},{m:"Leafeon",p:0.08},{m:"Toxapex",p:0.08},{m:"Mimikyu",p:0.08},{m:"Metagross",p:0.08},{m:"Swampert",p:0.07},{m:"Rhyperior",p:0.07},{m:"Conkeldurr",p:0.07},{m:"Ceruledge",p:0.06},{m:"Annihilape",p:0.06},{m:"Heracross",p:0.06},{m:"Sandaconda",p:0.06},{m:"Altaria",p:0.06},{m:"Flapple",p:0.05},{m:"Tsareena",p:0.05},{m:"Garchomp",p:0.05}],
 "Heracross":[{m:"Golurk",p:12.29},{m:"Incineroar",p:8.89},{m:"Altaria",p:8.45},{m:"Mimikyu",p:7.31},{m:"Scrafty",p:6.98},{m:"Espeon",p:5.26},{m:"Rhyperior",p:5.17},{m:"Chandelure",p:4.59},{m:"Reuniclus",p:3.91},{m:"Basculegion",p:3.86},{m:"Araquanid",p:2.82},{m:"Klefki",p:2.43},{m:"Tsareena",p:2.4},{m:"Vaporeon",p:2.39},{m:"Swampert",p:1.86},{m:"Milotic",p:1.84},{m:"Forretress",p:1.74},{m:"Kleavor",p:1.58},{m:"Armarouge",p:1.55},{m:"Grimmsnarl",p:1.44},{m:"Staraptor",p:1.35},{m:"Goodra",p:1.15},{m:"Bellibolt",p:0.97},{m:"Vileplume",p:0.96},{m:"Decidueye",p:0.9},{m:"Infernape",p:0.82},{m:"Overqwil",p:0.7},{m:"Sylveon",p:0.54},{m:"Avalugg",p:0.51},{m:"Toucannon",p:0.38},{m:"Krookodile",p:0.33},{m:"Noivern",p:0.3},{m:"Lycanroc",p:0.28},{m:"Gallade",p:0.26},{m:"Jolteon",p:0.24},{m:"Gengar",p:0.23},{m:"Dragalge",p:0.22},{m:"Sandaconda",p:0.2},{m:"Slowbro",p:0.2},{m:"Feraligatr",p:0.17},{m:"Houndstone",p:0.15},{m:"Scizor",p:0.12},{m:"Venusaur",p:0.11},{m:"Tinkaton",p:0.11},{m:"Talonflame",p:0.1},{m:"Froslass",p:0.1},{m:"Greninja",p:0.1},{m:"Gardevoir",p:0.09},{m:"Zoroark",p:0.09},{m:"Ninetales",p:0.09},{m:"Sceptile",p:0.09},{m:"Azumarill",p:0.09},{m:"Ampharos",p:0.08},{m:"Skarmory",p:0.08},{m:"Skeledirge",p:0.08},{m:"Toxicroak",p:0.07},{m:"Salazzle",p:0.07},{m:"Typhlosion",p:0.06},{m:"Blastoise",p:0.05},{m:"Clawitzer",p:0.05}],
@@ -2635,6 +2674,11 @@ const TEAMMATE_DB = {"Kingambit":[{m:"Glimmora",p:10.26},{m:"Hatterene",p:8.35},
 "Houndoom":[{m:"Malamar",p:44.09},{m:"Archaludon",p:7.63},{m:"Mudsdale",p:5.61},{m:"Clawitzer",p:5.34},{m:"Slowbro",p:4.59},{m:"Chesnaught",p:4.51},{m:"Sceptile",p:2.79},{m:"Eelektross",p:2.36},{m:"Swampert",p:1.89},{m:"Decidueye",p:1.89},{m:"Arcanine",p:1.79},{m:"Grimmsnarl",p:1.2},{m:"Gengar",p:1.11},{m:"Golurk",p:1.04},{m:"Jolteon",p:0.91},{m:"Bastiodon",p:0.89},{m:"Orthworm",p:0.73},{m:"Greninja",p:0.71},{m:"Sandaconda",p:0.71},{m:"Infernape",p:0.57},{m:"Florges",p:0.54},{m:"Altaria",p:0.46},{m:"Espeon",p:0.44},{m:"Sableye",p:0.42},{m:"Typhlosion",p:0.4},{m:"Rotom",p:0.4},{m:"Lycanroc",p:0.37},{m:"Qwilfish",p:0.36},{m:"Toucannon",p:0.36},{m:"Farigiraf",p:0.36},{m:"Scizor",p:0.35},{m:"Azumarill",p:0.35},{m:"Snorlax",p:0.34},{m:"Ceruledge",p:0.33},{m:"Sinistcha",p:0.3},{m:"Froslass",p:0.29},{m:"Ariados",p:0.22},{m:"Forretress",p:0.22},{m:"Tauros",p:0.2},{m:"Ampharos",p:0.17},{m:"Venusaur",p:0.16},{m:"Banette",p:0.15},{m:"Milotic",p:0.15},{m:"Skarmory",p:0.14},{m:"Hydreigon",p:0.13},{m:"Conkeldurr",p:0.13},{m:"Metagross",p:0.13},{m:"Feraligatr",p:0.13},{m:"Goodra",p:0.12},{m:"Rampardos",p:0.12},{m:"Basculegion",p:0.1},{m:"Umbreon",p:0.09},{m:"Arbok",p:0.09},{m:"Gardevoir",p:0.09},{m:"Flapple",p:0.09},{m:"Bellibolt",p:0.09},{m:"Emboar",p:0.09},{m:"Corviknight",p:0.08},{m:"Dragapult",p:0.08},{m:"Torterra",p:0.07}],
 "Altaria":[{m:"Vaporeon",p:18.43},{m:"Incineroar",p:11.07},{m:"Heracross",p:10.13},{m:"Golurk",p:6.9},{m:"Bellibolt",p:4.57},{m:"Infernape",p:4.05},{m:"Reuniclus",p:3.95},{m:"Swampert",p:3.77},{m:"Scrafty",p:3.66},{m:"Chandelure",p:3.47},{m:"Armarouge",p:2.99},{m:"Rhyperior",p:2.4},{m:"Sylveon",p:2.18},{m:"Gallade",p:1.85},{m:"Avalugg",p:1.71},{m:"Basculegion",p:1.5},{m:"Orthworm",p:1.43},{m:"Overqwil",p:1.43},{m:"Staraptor",p:1.21},{m:"Decidueye",p:1.19},{m:"Klefki",p:1.05},{m:"Grimmsnarl",p:0.97},{m:"Araquanid",p:0.89},{m:"Espeon",p:0.81},{m:"Houndstone",p:0.73},{m:"Tsareena",p:0.65},{m:"Goodra",p:0.64},{m:"Chesnaught",p:0.61},{m:"Vileplume",p:0.51},{m:"Milotic",p:0.45},{m:"Falinks",p:0.4},{m:"Krookodile",p:0.39},{m:"Arcanine",p:0.34},{m:"Umbreon",p:0.32},{m:"Slowbro",p:0.28},{m:"Froslass",p:0.23},{m:"Sceptile",p:0.2},{m:"Empoleon",p:0.17},{m:"Noivern",p:0.17},{m:"Mudsdale",p:0.16},{m:"Farigiraf",p:0.14},{m:"Trevenant",p:0.14},{m:"Florges",p:0.14},{m:"Sandaconda",p:0.13},{m:"Venusaur",p:0.12},{m:"Abomasnow",p:0.11},{m:"Torterra",p:0.1},{m:"Torkoal",p:0.1},{m:"Clawitzer",p:0.08},{m:"Jolteon",p:0.08},{m:"Mimikyu",p:0.07},{m:"Gengar",p:0.07},{m:"Luxray",p:0.07},{m:"Talonflame",p:0.07},{m:"Leafeon",p:0.06},{m:"Ditto",p:0.06},{m:"Sableye",p:0.06},{m:"Feraligatr",p:0.06},{m:"Charizard",p:0.05},{m:"Delphox",p:0.04}],
 "Meowstic":[{m:"Gallade",p:13.73},{m:"Armarouge",p:13.72},{m:"Hatterene",p:13.16},{m:"Hydreigon",p:7.8},{m:"Lucario",p:7.55},{m:"Alcremie",p:5.37},{m:"Orthworm",p:2.75},{m:"Passimian",p:2.54},{m:"Crabominable",p:2.49},{m:"Skarmory",p:2.24},{m:"Meowscarada",p:2.2},{m:"Volcarona",p:2.05},{m:"Serperior",p:2.04},{m:"Chimecho",p:1.99},{m:"Milotic",p:1.86},{m:"Venusaur",p:1.77},{m:"Delphox",p:1.62},{m:"Sneasler",p:1.15},{m:"Scovillain",p:1.07},{m:"Hawlucha",p:1.04},{m:"Blastoise",p:1.04},{m:"Victreebel",p:0.99},{m:"Sableye",p:0.9},{m:"Charizard",p:0.67},{m:"Scrafty",p:0.63},{m:"Ceruledge",p:0.45},{m:"Garchomp",p:0.43},{m:"Rampardos",p:0.41},{m:"Golurk",p:0.4},{m:"Morpeko",p:0.4},{m:"Greninja",p:0.4},{m:"Toxapex",p:0.38},{m:"Noivern",p:0.38},{m:"Beartic",p:0.38},{m:"Torterra",p:0.36},{m:"Torkoal",p:0.25},{m:"Corviknight",p:0.25},{m:"Flapple",p:0.22},{m:"Scizor",p:0.2},{m:"Grimmsnarl",p:0.2},{m:"Klefki",p:0.2},{m:"Excadrill",p:0.2},{m:"Incineroar",p:0.15},{m:"Kleavor",p:0.14},{m:"Falinks",p:0.11},{m:"Snorlax",p:0.11},{m:"Bellibolt",p:0.11},{m:"Appletun",p:0.11},{m:"Azumarill",p:0.11},{m:"Hippowdon",p:0.11},{m:"Tyranitar",p:0.09},{m:"Dragonite",p:0.09},{m:"Garganacl",p:0.09},{m:"Luxray",p:0.09},{m:"Mimikyu",p:0.08},{m:"Wyrdeer",p:0.08},{m:"Vaporeon",p:0.07},{m:"Kingambit",p:0.06},{m:"Whimsicott",p:0.06},{m:"Gliscor",p:0.06}],
+"Rotom-Wash":[{m:"Great Tusk",p:251.99},{m:"Dragapult",p:248.98},{m:"Kingambit",p:209.69},{m:"Gholdengo",p:199.71},{m:"Scizor",p:156.38},{m:"Pecharunt",p:155.38},{m:"Iron Moth",p:153.74},{m:"Hatterene",p:146.49},{m:"Ting-Lu",p:134.61},{m:"Iron Valiant",p:128.22},{m:"Ogerpon",p:127.16},{m:"Pawmot",p:119.67},{m:"Iron Hands",p:119.52},{m:"Pincurchin",p:118.45},{m:"Raichu-Alola",p:118.06},{m:"Frosmoth",p:118.02},{m:"Slowking-Galar",p:100.08},{m:"Garchomp",p:98.73},{m:"Weavile",p:97.23},{m:"Tyranitar",p:93.44},{m:"Glimmora",p:85.89},{m:"Zamazenta",p:83.57},{m:"Garganacl",p:82.22},{m:"Hippowdon",p:80.29},{m:"Iron Treads",p:78.09},{m:"Excadrill",p:77.08},{m:"Rillaboom",p:72.17},{m:"Dragonite",p:66.48},{m:"Empoleon",p:63.67},{m:"Corviknight",p:59.65},{m:"Landorus-Therian",p:55.96},{m:"Clefable",p:55.36},{m:"Clodsire",p:54.9},{m:"Cinderace",p:49.36},{m:"Hoopa-Unbound",p:43.28},{m:"Latios",p:39.28},{m:"Kyurem",p:38.91},{m:"Darkrai",p:38.68},{m:"Skeledirge",p:37.21},{m:"Serperior",p:36.0},{m:"Moltres",p:35.27},{m:"Samurott-Hisui",p:33.54},{m:"Gliscor",p:29.22},{m:"Raging Bolt",p:28.76},{m:"Samurott",p:27.89},{m:"Meowscarada",p:27.1},{m:"Deoxys-Speed",p:25.51},{m:"Reuniclus",p:24.68},{m:"Tinkaton",p:24.29},{m:"Cresselia",p:23.16},{m:"Ceruledge",p:22.33},{m:"Umbreon",p:21.89},{m:"Espeon",p:21.53},{m:"Drifblim",p:21.5},{m:"Walking Wake",p:20.25},{m:"Ogerpon-Cornerstone",p:19.78},{m:"Heatran",p:19.16},{m:"Hydrapple",p:16.83},{m:"Iron Crown",p:16.71},{m:"Weezing-Galar",p:16.27}],
+"Rotom-Heat":[{m:"Great Tusk",p:72.27},{m:"Dragapult",p:51.61},{m:"Gholdengo",p:50.71},{m:"Slowking-Galar",p:49.96},{m:"Kyurem",p:47.83},{m:"Iron Valiant",p:47.32},{m:"Dragonite",p:43.31},{m:"Ogerpon-Wellspring",p:40.79},{m:"Kingambit",p:38.63},{m:"Avalugg",p:34.5},{m:"Gengar",p:31.59},{m:"Clodsire",p:30.76},{m:"Landorus-Therian",p:30.11},{m:"Cinderace",p:27.14},{m:"Crawdaunt",p:26.76},{m:"Samurott-Hisui",p:19.05},{m:"Zamazenta",p:18.68},{m:"Primarina",p:16.11},{m:"Rillaboom",p:10.7},{m:"Hatterene",p:10.63},{m:"Iron Treads",p:9.86},{m:"Garchomp",p:9.0},{m:"Chesnaught",p:8.71},{m:"Mandibuzz",p:7.43},{m:"Scizor",p:7.13},{m:"Iron Crown",p:6.11},{m:"Glimmora",p:5.73},{m:"Latias",p:5.02},{m:"Grimmsnarl",p:4.96},{m:"Muk-Alola",p:4.64},{m:"Alomomola",p:4.28},{m:"Corviknight",p:3.94},{m:"Garganacl",p:3.9},{m:"Quagsire",p:3.8},{m:"Chansey",p:3.77},{m:"Araquanid",p:3.35},{m:"Mudsdale",p:3.0},{m:"Florges",p:3.0},{m:"Tentacruel",p:3.0},{m:"Amoonguss",p:3.0},{m:"Toxapex",p:2.67},{m:"Azelf",p:2.56},{m:"Flamigo",p:2.56},{m:"Grafaiai",p:2.56},{m:"Weezing-Galar",p:2.36},{m:"Clefable",p:1.78},{m:"Meowscarada",p:1.64},{m:"Iron Moth",p:1.5},{m:"Kommo-o",p:1.4},{m:"Hoopa-Unbound",p:1.3},{m:"Pecharunt",p:1.29},{m:"Ogerpon",p:1.26},{m:"Swampert",p:1.23},{m:"Basculegion-F",p:1.07},{m:"Forretress",p:1.0},{m:"Conkeldurr",p:1.0},{m:"Terrakion",p:1.0},{m:"Meloetta",p:1.0},{m:"Scream Tail",p:0.96},{m:"Darkrai",p:0.75}],
+"Rotom-Frost":[{m:"Gholdengo",p:47.58},{m:"Gliscor",p:47.24},{m:"Clodsire",p:47.01},{m:"Mandibuzz",p:47.0},{m:"Clefable",p:47.0},{m:"Cinderace",p:7.99},{m:"Ninetales-Alola",p:7.66},{m:"Kyurem",p:7.16},{m:"Cloyster",p:7.16},{m:"Cetitan",p:7.14},{m:"Kingambit",p:2.08},{m:"Slowking-Galar",p:2.04},{m:"Iron Treads",p:1.66},{m:"Iron Valiant",p:1.29},{m:"Dragonite",p:1.28},{m:"Scizor",p:0.9},{m:"Corviknight",p:0.62},{m:"Primarina",p:0.59},{m:"Glimmora",p:0.59},{m:"Ting-Lu",p:0.55},{m:"Moltres",p:0.53},{m:"Zamazenta",p:0.53},{m:"Ribombee",p:0.37},{m:"Darkrai",p:0.37},{m:"Garganacl",p:0.37},{m:"Chandelure",p:0.37},{m:"Beartic",p:0.37},{m:"Ogerpon-Wellspring",p:0.35},{m:"Ceruledge",p:0.26},{m:"Alomomola",p:0.24},{m:"Enamorus",p:0.24},{m:"Great Tusk",p:0.21},{m:"Hatterene",p:0.21},{m:"Garchomp",p:0.11},{m:"Mimikyu",p:0.11},{m:"Amoonguss",p:0.07},{m:"Whimsicott",p:0.07},{m:"Iron Moth",p:0.05},{m:"Mamoswine",p:0.04},{m:"Excadrill",p:0.04},{m:"Persian-Alola",p:0.04},{m:"Tinkaton",p:0.04},{m:"Dragapult",p:0.03},{m:"Incineroar",p:0.03},{m:"Gyarados",p:0.03},{m:"Sandaconda",p:0.02},{m:"Walking Wake",p:0.02},{m:"Eiscue",p:0.02},{m:"Hydrapple",p:0.02},{m:"Conkeldurr",p:0.02},{m:"Dondozo",p:0.02},{m:"Azumarill",p:0.02},{m:"Haxorus",p:0.02},{m:"Zapdos-Galar",p:0.02},{m:"Quaquaval",p:0.02},{m:"Sandslash-Alola",p:0.02},{m:"Articuno",p:0.02},{m:"Weavile",p:0.01},{m:"Arcanine-Hisui",p:0.01},{m:"Blaziken",p:0.01}],
+"Rotom-Fan":[{m:"Incineroar",p:10.88},{m:"Basculegion",p:8.11},{m:"Swampert",p:7.47},{m:"Flamigo",p:6.43},{m:"Amoonguss",p:6.43},{m:"Duraludon",p:6.27},{m:"Cinccino",p:6.27},{m:"Flygon",p:3.66},{m:"Ambipom",p:2.77},{m:"Goodra",p:1.58},{m:"Chandelure",p:1.58},{m:"Tauros-Paldea-Aqua",p:1.58},{m:"Mesprit",p:0.69},{m:"Minior",p:0.67},{m:"Froslass",p:0.67},{m:"Brute Bonnet",p:0.56},{m:"Sneasel-Hisui",p:0.5},{m:"Virizion",p:0.24},{m:"Skuntank",p:0.24},{m:"Toxicroak",p:0.17},{m:"Basculin",p:0.11},{m:"Sandaconda",p:0.06},{m:"Perrserker",p:0.05},{m:"Honchkrow",p:0.05},{m:"Jolteon",p:0.02},{m:"Dodrio",p:0.02},{m:"Sawsbuck",p:0.02},{m:"Mismagius",p:0.01},{m:"Arboliva",p:0.0},{m:"Tentacruel",p:0.0},{m:"Munkidori",p:0.0},{m:"Pawmot",p:0.0},{m:"Sandslash-Alola",p:0.0},{m:"Kingdra",p:0.0},{m:"Magmortar",p:0.0},{m:"Gurdurr",p:0.0},{m:"Golurk",p:0.0},{m:"Bellibolt",p:0.0},{m:"Bronzong",p:0.0},{m:"Tsareena",p:0.0},{m:"Araquanid",p:0.0}],
+"Rotom-Mow":[{m:"Rhydon",p:24.77},{m:"Frosmoth",p:20.1},{m:"Slowbro-Galar",p:18.05},{m:"Emboar",p:13.82},{m:"Mudsdale",p:13.77},{m:"Ambipom",p:13.47},{m:"Heracross",p:9.27},{m:"Bombirdier",p:8.88},{m:"Arcanine",p:8.81},{m:"Inteleon",p:8.81},{m:"Decidueye-Hisui",p:8.42},{m:"Araquanid",p:8.32},{m:"Sandslash-Alola",p:7.59},{m:"Floatzel",p:7.3},{m:"Braviary-Hisui",p:6.86},{m:"Tauros-Paldea-Blaze",p:6.33},{m:"Toxicroak",p:5.28},{m:"Tentacruel",p:5.23},{m:"Florges",p:5.16},{m:"Chansey",p:4.86},{m:"Salazzle",p:4.81},{m:"Passimian",p:4.24},{m:"Palossand",p:3.85},{m:"Qwilfish-Hisui",p:3.33},{m:"Clawitzer",p:3.07},{m:"Skuntank",p:2.94},{m:"Zoroark",p:2.68},{m:"Milotic",p:2.47},{m:"Bruxish",p:2.32},{m:"Tatsugiri",p:2.02},{m:"Cramorant",p:1.89},{m:"Golurk",p:1.51},{m:"Pawmot",p:1.37},{m:"Delphox",p:1.31},{m:"Mismagius",p:1.17},{m:"Grimmsnarl",p:1.06},{m:"Cryogonal",p:1.05},{m:"Typhlosion-Hisui",p:0.98},{m:"Snorlax",p:0.92},{m:"Avalugg-Hisui",p:0.83},{m:"Sandaconda",p:0.61},{m:"Oricorio-Pa'u",p:0.59},{m:"Charizard",p:0.57},{m:"Hariyama",p:0.5},{m:"Kilowattrel",p:0.45},{m:"Qwilfish",p:0.37},{m:"Lycanroc-Midnight",p:0.37},{m:"Hitmonlee",p:0.33},{m:"Sandslash",p:0.31},{m:"Honchkrow",p:0.24},{m:"Lapras",p:0.24},{m:"Froslass",p:0.2},{m:"Medicham",p:0.08},{m:"Farigiraf",p:0.05},{m:"Perrserker",p:0.03},{m:"Malamar",p:0.03},{m:"Hoopa",p:0.03},{m:"Coalossal",p:0.03},{m:"Hitmonchan",p:0.02},{m:"Venomoth",p:0.02}],
 "Rotom":[{m:"Mudsdale",p:24.75},{m:"Florges",p:18.72},{m:"Qwilfish",p:15.25},{m:"Arcanine",p:8.2},{m:"Milotic",p:6.76},{m:"Delphox",p:6.66},{m:"Grimmsnarl",p:4.62},{m:"Overqwil",p:2.66},{m:"Avalugg",p:2.66},{m:"Zoroark",p:1.71},{m:"Scrafty",p:1.09},{m:"Toxicroak",p:1.01},{m:"Incineroar",p:1.0},{m:"Passimian",p:0.83},{m:"Snorlax",p:0.75},{m:"Charizard",p:0.58},{m:"Reuniclus",p:0.57},{m:"Emboar",p:0.45},{m:"Bastiodon",p:0.21},{m:"Empoleon",p:0.19},{m:"Forretress",p:0.19},{m:"Vileplume",p:0.19},{m:"Skarmory",p:0.14},{m:"Sandaconda",p:0.13},{m:"Vivillon",p:0.13},{m:"Samurott",p:0.1},{m:"Orthworm",p:0.09},{m:"Houndoom",p:0.07},{m:"Toucannon",p:0.07},{m:"Appletun",p:0.05},{m:"Abomasnow",p:0.05},{m:"Falinks",p:0.05},{m:"Skeledirge",p:0.01},{m:"Scizor",p:0.01},{m:"Maushold",p:0.01},{m:"Ditto",p:0.01},{m:"Malamar",p:0.01},{m:"Araquanid",p:0.01},{m:"Golurk",p:0.0},{m:"Eelektross",p:0.0},{m:"Pyroar",p:0.0},{m:"Alcremie",p:0.0},{m:"Chimecho",p:0.0},{m:"Spiritomb",p:0.0},{m:"Whimsicott",p:0.0},{m:"Basculegion",p:0.0},{m:"Meganium",p:0.0},{m:"Tsareena",p:0.0},{m:"Farigiraf",p:0.0},{m:"Froslass",p:0.0},{m:"Lycanroc",p:0.0},{m:"Swampert",p:0.0},{m:"Hydrapple",p:0.0},{m:"Toxapex",p:0.0},{m:"Excadrill",p:0.0}],
 "Tauros":[{m:"Delphox",p:44.01},{m:"Mudsdale",p:17.29},{m:"Grimmsnarl",p:7.98},{m:"Florges",p:7.41},{m:"Sandaconda",p:7.13},{m:"Salazzle",p:3.39},{m:"Sylveon",p:3.07},{m:"Snorlax",p:1.49},{m:"Heracross",p:0.73},{m:"Tsareena",p:0.7},{m:"Arcanine",p:0.59},{m:"Golurk",p:0.55},{m:"Farigiraf",p:0.53},{m:"Skarmory",p:0.52},{m:"Eelektross",p:0.52},{m:"Hawlucha",p:0.51},{m:"Zoroark",p:0.42},{m:"Appletun",p:0.41},{m:"Infernape",p:0.4},{m:"Noivern",p:0.3},{m:"Passimian",p:0.28},{m:"Empoleon",p:0.27},{m:"Krookodile",p:0.26},{m:"Araquanid",p:0.21},{m:"Bellibolt",p:0.21},{m:"Decidueye",p:0.16},{m:"Altaria",p:0.14},{m:"Reuniclus",p:0.14},{m:"Houndoom",p:0.09},{m:"Jolteon",p:0.05},{m:"Clawitzer",p:0.03},{m:"Blastoise",p:0.03},{m:"Flareon",p:0.02},{m:"Alcremie",p:0.02},{m:"Staraptor",p:0.02},{m:"Sceptile",p:0.02},{m:"Incineroar",p:0.01},{m:"Whimsicott",p:0.01},{m:"Toxicroak",p:0.01},{m:"Vaporeon",p:0.01},{m:"Crabominable",p:0.01},{m:"Maushold",p:0.01},{m:"Sableye",p:0.0},{m:"Orthworm",p:0.0},{m:"Talonflame",p:0.0},{m:"Pikachu",p:0.0},{m:"Slowbro",p:0.0},{m:"Gyarados",p:0.0},{m:"Raichu",p:0.0},{m:"Forretress",p:0.0},{m:"Pyroar",p:0.0},{m:"Gardevoir",p:0.0},{m:"Rampardos",p:0.0},{m:"Hydrapple",p:0.0},{m:"Slowking",p:0.0},{m:"Feraligatr",p:0.0},{m:"Emboar",p:0.0},{m:"Conkeldurr",p:0.0},{m:"Scizor",p:0.0},{m:"Gengar",p:0.0}],
 "Flareon":[{m:"Scrafty",p:13.59},{m:"Espeon",p:9.26},{m:"Vaporeon",p:8.97},{m:"Leafeon",p:8.7},{m:"Jolteon",p:8.1},{m:"Sylveon",p:7.91},{m:"Abomasnow",p:7.14},{m:"Medicham",p:4.08},{m:"Grimmsnarl",p:3.81},{m:"Mimikyu",p:3.18},{m:"Greninja",p:2.66},{m:"Excadrill",p:2.66},{m:"Luxray",p:2.38},{m:"Glaceon",p:2.25},{m:"Milotic",p:1.69},{m:"Qwilfish",p:1.43},{m:"Meganium",p:1.43},{m:"Delphox",p:1.43},{m:"Golurk",p:1.06},{m:"Arcanine",p:0.98},{m:"Zoroark",p:0.89},{m:"Rampardos",p:0.8},{m:"Rhyperior",p:0.52},{m:"Araquanid",p:0.5},{m:"Skarmory",p:0.5},{m:"Mamoswine",p:0.5},{m:"Gengar",p:0.35},{m:"Appletun",p:0.35},{m:"Gyarados",p:0.35},{m:"Pikachu",p:0.26},{m:"Lycanroc",p:0.26},{m:"Umbreon",p:0.24},{m:"Altaria",p:0.24},{m:"Bellibolt",p:0.23},{m:"Snorlax",p:0.18},{m:"Blastoise",p:0.18},{m:"Tauros",p:0.18},{m:"Heracross",p:0.18},{m:"Falinks",p:0.12},{m:"Meowstic",p:0.08},{m:"Sableye",p:0.08},{m:"Swampert",p:0.05},{m:"Avalugg",p:0.05},{m:"Slowking",p:0.04},{m:"Basculegion",p:0.04},{m:"Conkeldurr",p:0.04},{m:"Reuniclus",p:0.01},{m:"Farigiraf",p:0.0},{m:"Toxapex",p:0.0},{m:"Hydreigon",p:0.0},{m:"Toucannon",p:0.0},{m:"Chimecho",p:0.0},{m:"Malamar",p:0.0},{m:"Slowbro",p:0.0},{m:"Scizor",p:0.0},{m:"Tsareena",p:0.0},{m:"Florges",p:0.0},{m:"Froslass",p:0.0},{m:"Clawitzer",p:0.0},{m:"Wyrdeer",p:0.0}],
@@ -2660,6 +2704,12 @@ const TEAMMATE_DB = {"Kingambit":[{m:"Glimmora",p:10.26},{m:"Hatterene",p:8.35},
 "Espathra":[{m:"Grimmsnarl",p:22.83},{m:"Sableye",p:15.27},{m:"Sneasler",p:9.46},{m:"Annihilape",p:9.2},{m:"Glimmora",p:5.9},{m:"Palafin",p:5.37},{m:"Ditto",p:3.95},{m:"Dragapult",p:3.2},{m:"Kingambit",p:3.09},{m:"Volcarona",p:1.74},{m:"Skeledirge",p:1.72},{m:"Dragonite",p:1.65},{m:"Archaludon",p:1.5},{m:"Corviknight",p:1.36},{m:"Garganacl",p:1.35},{m:"Gholdengo",p:1.24},{m:"Avalugg",p:1.09},{m:"Chesnaught",p:0.97},{m:"Gliscor",p:0.93},{m:"Orthworm",p:0.68},{m:"Clefable",p:0.63},{m:"Quaquaval",p:0.54},{m:"Ceruledge",p:0.53},{m:"Tyranitar",p:0.53},{m:"Maushold",p:0.5},{m:"Hatterene",p:0.42},{m:"Greninja",p:0.37},{m:"Meowscarada",p:0.35},{m:"Espeon",p:0.35},{m:"Torkoal",p:0.3},{m:"Blaziken",p:0.28},{m:"Serperior",p:0.24},{m:"Tinkaton",p:0.23},{m:"Mimikyu",p:0.22},{m:"Whimsicott",p:0.15},{m:"Scizor",p:0.13},{m:"Forretress",p:0.12},{m:"Toxapex",p:0.11},{m:"Talonflame",p:0.1},{m:"Zoroark",p:0.1},{m:"Gallade",p:0.09},{m:"Weavile",p:0.09},{m:"Ariados",p:0.09},{m:"Garchomp",p:0.09},{m:"Empoleon",p:0.07},{m:"Decidueye",p:0.07},{m:"Incineroar",p:0.07},{m:"Pelipper",p:0.06},{m:"Azumarill",p:0.05},{m:"Chandelure",p:0.05},{m:"Krookodile",p:0.04},{m:"Gengar",p:0.04},{m:"Primarina",p:0.04},{m:"Polteageist",p:0.04},{m:"Umbreon",p:0.03},{m:"Araquanid",p:0.03},{m:"Metagross",p:0.03},{m:"Tsareena",p:0.03},{m:"Kleavor",p:0.03},{m:"Excadrill",p:0.03}],
 "Volcarona":[{m:"Sneasler",p:11.71},{m:"Kingambit",p:8.63},{m:"Annihilape",p:6.16},{m:"Glimmora",p:5.45},{m:"Gliscor",p:3.67},{m:"Corviknight",p:3.59},{m:"Dragapult",p:3.04},{m:"Ditto",p:2.8},{m:"Dragonite",p:2.71},{m:"Espathra",p:2.69},{m:"Hatterene",p:2.55},{m:"Toxapex",p:2.42},{m:"Gholdengo",p:2.3},{m:"Archaludon",p:2.22},{m:"Ceruledge",p:2.18},{m:"Garchomp",p:2.1},{m:"Grimmsnarl",p:1.94},{m:"Clefable",p:1.88},{m:"Gyarados",p:1.66},{m:"Araquanid",p:1.66},{m:"Garganacl",p:1.59},{m:"Sandaconda",p:1.52},{m:"Palafin",p:1.36},{m:"Scizor",p:1.35},{m:"Skeledirge",p:1.3},{m:"Serperior",p:1.11},{m:"Kleavor",p:1.06},{m:"Torkoal",p:1.02},{m:"Primarina",p:0.93},{m:"Forretress",p:0.91},{m:"Metagross",p:0.88},{m:"Vivillon",p:0.82},{m:"Maushold",p:0.81},{m:"Meowscarada",p:0.79},{m:"Blaziken",p:0.73},{m:"Excadrill",p:0.72},{m:"Quaquaval",p:0.65},{m:"Blastoise",p:0.62},{m:"Espeon",p:0.61},{m:"Greninja",p:0.55},{m:"Polteageist",p:0.54},{m:"Hydreigon",p:0.43},{m:"Tyranitar",p:0.43},{m:"Swampert",p:0.4},{m:"Skarmory",p:0.4},{m:"Umbreon",p:0.39},{m:"Staraptor",p:0.32},{m:"Pelipper",p:0.32},{m:"Azumarill",p:0.3},{m:"Zoroark",p:0.28},{m:"Incineroar",p:0.28},{m:"Lucario",p:0.27},{m:"Klefki",p:0.24},{m:"Slowking",p:0.24},{m:"Charizard",p:0.24},{m:"Gengar",p:0.21},{m:"Weavile",p:0.19},{m:"Mimikyu",p:0.18},{m:"Orthworm",p:0.17},{m:"Whimsicott",p:0.17}]};
 const USAGE_DB = {"Kingambit":100.0,"Gholdengo":66.41,"Dragonite":56.88,"Dragapult":43.25,"Corviknight":38.74,"Hatterene":52.61,"Glimmora":49.09,"Gliscor":43.31,"Ceruledge":26.52,"Tyranitar":24.22,"Clefable":18.85,"Garganacl":21.0,"Excadrill":84.85,"Primarina":14.73,"Hydrapple":53.24,"Garchomp":13.48,"Scizor":47.62,"Tinkaton":51.59,"Toxapex":38.1,"Araquanid":40.67,"Hydreigon":22.69,"Ninetales":13.87,"Meowscarada":7.0,"Weavile":53.06,"Serperior":16.72,"Pelipper":6.15,"Sinistcha":44.75,"Skarmory":66.61,"Hawlucha":11.1,"Torkoal":17.6,"Blaziken":6.91,"Greninja":50.07,"Venusaur":29.76,"Skeledirge":59.08,"Umbreon":21.79,"Polteageist":9.73,"Maushold":32.12,"Chesnaught":57.96,"Grimmsnarl":41.98,"Klefki":24.52,"Armarouge":55.26,"Mimikyu":77.59,"Quaquaval":1.91,"Azumarill":23.87,"Ditto":28.9,"Talonflame":77.47,"Mamoswine":16.46,"Jolteon":10.39,"Metagross":27.33,"Kommo-o":0.96,"Empoleon":26.89,"Reuniclus":46.27,"Toxicroak":17.97,"Gengar":47.75,"Slowking":36.55,"Vaporeon":46.99,"Whimsicott":11.71,"Incineroar":53.53,"Basculegion":27.8,"Farigiraf":4.03,"Hippowdon":21.38,"Overqwil":46.75,"Conkeldurr":35.11,"Charizard":5.61,"Kleavor":32.95,"Beartic":2.15,"Gallade":33.94,"Gardevoir":32.03,"Forretress":41.75,"Staraptor":20.08,"Chandelure":29.67,"Gyarados":9.0,"Espeon":41.01,"Blastoise":6.14,"Infernape":38.26,"Sylveon":23.01,"Houndstone":20.18,"Torterra":31.02,"Snorlax":31.11,"Milotic":54.02,"Leafeon":1.55,"Slowbro":48.02,"Salazzle":26.19,"Abomasnow":2.8,"Scovillain":10.71,"Feraligatr":10.77,"Sableye":7.86,"Swampert":41.27,"Avalugg":22.21,"Toucannon":16.3,"Dragalge":7.52,"Rhyperior":47.5,"Alcremie":3.67,"Politoed":21.04,"Emboar":6.85,"Noivern":35.61,"Trevenant":4.97,"Bellibolt":39.15,"Glaceon":3.16,"Vileplume":13.46,"Rampardos":2.74,"Sandaconda":5.65,"Lucario":4.49,"Tsareena":54.36,"Decidueye":16.28,"Golurk":45.81,"Krookodile":44.83,"Bastiodon":2.47,"Scrafty":18.97,"Goodra":35.03,"Medicham":2.24,"Florges":61.64,"Pikachu":1.24,"Orthworm":7.27,"Mudsdale":47.76,"Chimecho":0.03,"Arcanine":37.99,"Spiritomb":3.1,"Banette":0.23,"Sceptile":9.01,"Delphox":19.01,"Zoroark":38.07,"Victreebel":0.46,"Lycanroc":10.87,"Malamar":9.11,"Heracross":18.88,"Froslass":10.9,"Raichu":0.26,"Morpeko":3.13,"Luxray":2.81,"Ampharos":0.74,"Typhlosion":1.7,"Meganium":0.06,"Houndoom":1.17,"Altaria":20.65,"Meowstic":0.21,"Rotom":4.14,"Tauros":2.4,"Flareon":0.18,"Eelektross":10.37,"Qwilfish":19.71,"Crabominable":0.5,"Clawitzer":2.01,"Passimian":12.58,"Appletun":2.3,"Falinks":0.69,"Flapple":0.46,"Vivillon":0.36,"Samurott":1.89,"Ariados":0.68,"Wyrdeer":0.48,"Camerupt":0.41,"Pyroar":0.19,"Arbok":0.07,"Sneasler":7.44,"Annihilape":6.43,"Archaludon":5.34,"Palafin":4.99,"Espathra":4.24,"Volcarona":2.8};
+// Smogon Gen9 "leads" stats (same 2026-07 snapshot / rating cutoffs as TEAMMATE_DB and
+// USAGE_DB above), same-tier merge policy: for each species, use whichever of the 6 tiers
+// has its highest team-inclusion raw count (its "home" tier), then compute
+// lead_raw / team_raw * 100 — i.e. "given this species was on the team, what % of the time
+// did it lead", not raw lead popularity (which would just track overall usage).
+const LEAD_DB = {"Rotom-Wash":22.8,"Rotom-Heat":19.7,"Rotom-Frost":16.4,"Rotom-Fan":18.9,"Rotom-Mow":22.6,"Lycanroc-Dusk":16.9,"Lycanroc-Midnight":10.5,"Kingambit":1.9,"Gholdengo":6.7,"Dragonite":4.3,"Dragapult":16.0,"Corviknight":5.1,"Hatterene":13.0,"Glimmora":48.2,"Gliscor":28.0,"Ceruledge":6.9,"Tyranitar":23.8,"Clefable":11.2,"Garganacl":16.5,"Excadrill":5.7,"Primarina":15.0,"Hydrapple":10.0,"Garchomp":22.3,"Scizor":16.1,"Tinkaton":29.5,"Toxapex":14.0,"Araquanid":57.6,"Hydreigon":14.6,"Ninetales":48.1,"Meowscarada":31.6,"Weavile":23.1,"Serperior":14.6,"Pelipper":44.7,"Sinistcha":3.7,"Skarmory":18.8,"Hawlucha":2.2,"Torkoal":37.1,"Blaziken":12.1,"Greninja":17.0,"Venusaur":2.9,"Skeledirge":6.4,"Umbreon":8.2,"Polteageist":11.8,"Maushold":14.6,"Chesnaught":12.4,"Grimmsnarl":44.3,"Klefki":40.1,"Armarouge":4.1,"Mimikyu":7.6,"Quaquaval":12.4,"Azumarill":17.4,"Ditto":8.9,"Talonflame":10.6,"Mamoswine":22.8,"Jolteon":14.4,"Metagross":13.3,"Kommo-o":10.4,"Empoleon":13.3,"Reuniclus":17.0,"Toxicroak":5.2,"Gengar":15.3,"Slowking":12.5,"Vaporeon":10.2,"Whimsicott":18.9,"Incineroar":21.4,"Basculegion":4.7,"Farigiraf":12.4,"Hippowdon":29.3,"Overqwil":3.7,"Conkeldurr":12.9,"Charizard":9.8,"Kleavor":44.8,"Beartic":2.3,"Gallade":13.5,"Gardevoir":9.8,"Forretress":31.8,"Staraptor":22.6,"Chandelure":9.0,"Gyarados":15.2,"Espeon":23.2,"Blastoise":12.1,"Infernape":16.3,"Sylveon":8.5,"Houndstone":4.7,"Torterra":17.3,"Snorlax":11.7,"Milotic":9.1,"Leafeon":5.0,"Slowbro":6.2,"Salazzle":20.0,"Abomasnow":30.1,"Scovillain":3.1,"Feraligatr":17.9,"Sableye":21.9,"Swampert":25.9,"Avalugg":6.7,"Toucannon":26.7,"Dragalge":15.1,"Rhyperior":17.3,"Alcremie":9.6,"Politoed":33.8,"Emboar":12.7,"Noivern":7.7,"Trevenant":9.4,"Bellibolt":11.6,"Glaceon":10.4,"Vileplume":7.1,"Rampardos":11.0,"Sandaconda":15.6,"Lucario":10.0,"Tsareena":5.5,"Decidueye":11.5,"Golurk":11.4,"Krookodile":17.8,"Bastiodon":12.9,"Scrafty":6.5,"Goodra":10.4,"Medicham":21.4,"Florges":7.1,"Pikachu":17.8,"Orthworm":21.0,"Mudsdale":17.5,"Arcanine":9.5,"Spiritomb":17.6,"Banette":11.8,"Sceptile":8.9,"Delphox":13.7,"Zoroark":9.0,"Victreebel":2.9,"Lycanroc":45.7,"Malamar":5.9,"Heracross":8.9,"Froslass":29.7,"Raichu":11.1,"Morpeko":20.0,"Luxray":24.1,"Typhlosion":3.6,"Houndoom":5.8,"Altaria":6.7,"Rotom":41.4,"Tauros":21.0,"Flareon":8.6,"Eelektross":25.6,"Qwilfish":16.8,"Crabominable":3.5,"Clawitzer":10.7,"Passimian":16.7,"Appletun":5.3,"Falinks":9.2,"Flapple":3.2,"Samurott":19.0,"Arbok":23.8,"Sneasler":14.5,"Annihilape":10.4,"Archaludon":9.7,"Palafin":47.1,"Espathra":15.6,"Volcarona":9.5};
 const ml = document.getElementById('move-list');
 const MOVE_LOOKUP = {};
 Object.entries(MOVE_DB).forEach(([slug,m])=>{
@@ -2676,9 +2726,9 @@ Object.entries(ALL_ITEMS_DB).forEach(([slug,it])=>{
 });
 
 /* ---------- state ---------- */
-function freshMyTeam(){ return Array.from({length:6},()=>({name:"",t1:"",t2:"",speed:null,picked:false,fainted:false,ability:null,item:null,moves:[null,null,null,null]})); }
+function freshMyTeam(){ return Array.from({length:6},()=>({name:"",t1:"",t2:"",speed:null,picked:false,fainted:false,ability:null,item:null,itemUserSet:false,moves:[null,null,null,null]})); }
 let myTeam = freshMyTeam();
-let oppTeam = Array.from({length:6},()=>({name:"",t1:"",t2:"",speed:null,picked:false,fainted:false,ability:null,item:null,moves:[null,null,null,null]}));
+let oppTeam = Array.from({length:6},()=>({name:"",t1:"",t2:"",speed:null,picked:false,fainted:false,ability:null,item:null,itemUserSet:false,moves:[null,null,null,null]}));
 let myHazards = {sr:false, spikes:0, tspikes:0, web:false};
 let oppHazards = {sr:false, spikes:0, tspikes:0, web:false};
 
@@ -2722,6 +2772,23 @@ function itemUsageHintHTML(englishName, selected){
   }).join('');
 }
 
+// Picking is order-sensitive (it's meant to show battle send-out order, not just membership):
+// picking assigns the next open slot (1/2/3), and unpicking renumbers the rest down so the
+// displayed order always stays a contiguous 1..N with no gaps. Returns false (caller shakes
+// the button) when trying to add a 4th pick.
+function togglePick(team, slot){
+  if(slot.picked){
+    const removedOrder = slot.picked;
+    slot.picked = null;
+    team.forEach(s=>{ if(s.picked && s.picked>removedOrder) s.picked -= 1; });
+    return true;
+  }
+  const count = team.filter(s=>s.picked).length;
+  if(count>=3) return false;
+  slot.picked = count+1;
+  return true;
+}
+
 function buildGrid(containerId, team){
   const grid = document.getElementById(containerId);
   grid.innerHTML='';
@@ -2732,7 +2799,7 @@ function buildGrid(containerId, team){
     const en0 = entry0 ? entry0.n : null;
     card.innerHTML = `
       <span class="slot-idx">#${i+1}</span>
-      <button type="button" class="pick-badge${slot.picked?' active':''}" data-role="pick" title="실제로 픽한 3마리 표시 (최대 3)">픽</button>
+      <button type="button" class="pick-badge${slot.picked?' active':''}" data-role="pick" title="실제로 픽한 순서대로 클릭하세요 (최대 3, 클릭 순서 = 배틀 순서)">${slot.picked?slot.picked:'픽'}</button>
       <div class="ac-field">
         <input type="text" placeholder="포켓몬 이름 (한글 또는 영문)" value="${slot.name||''}" data-role="name" autocomplete="off" spellcheck="false">
         <div class="ac-ghost" data-role="name-ghost" aria-hidden="true"><span class="typed"></span><span class="suggest"></span></div>
@@ -2776,13 +2843,14 @@ function buildGrid(containerId, team){
     const moveInputs = [0,1,2,3].map(idx=>card.querySelector(`[data-role=move${idx}]`));
 
     pickBtn.addEventListener('click', ()=>{
-      if(!slot.picked && team.filter(s=>s.picked).length>=3){
+      if(!togglePick(team, slot)){
         pickBtn.classList.add('shake');
         setTimeout(()=>pickBtn.classList.remove('shake'), 350);
         return;
       }
-      slot.picked = !slot.picked;
-      pickBtn.classList.toggle('active', slot.picked);
+      // unpicking can renumber other cards' order too, so rebuild the whole grid rather than
+      // just this button (recompute() re-renders the pick-row chips to match).
+      buildGrid(containerId, team);
       recompute();
     });
 
@@ -2814,8 +2882,14 @@ function buildGrid(containerId, team){
 
     // sets the item field/state and keeps the usage-hint chips' highlighted candidate in sync
     // (used by both the usage chips themselves and the default-on-species-change logic).
-    function setItem(newSlug){
+    // userSet marks whether this is confirmed knowledge (typed/clicked by the person entering
+    // the team, or a mega-evolved name that can ONLY hold its stone) vs. an unconfirmed
+    // top-usage guess auto-filled on species change — bestMegaFor()/canHoldMegaStone() must
+    // not let a guessed item rule out a mega-evolution candidate for an opponent's mon we
+    // haven't actually seen hold anything (team preview never reveals held items).
+    function setItem(newSlug, userSet=true){
       slot.item = newSlug || null;
+      slot.itemUserSet = !!newSlug && userSet;
       itemInput.value = slot.item && ALL_ITEMS_DB[slot.item] ? ALL_ITEMS_DB[slot.item].ko : '';
       itemAC.update();
       refreshItemUsageHint(currentSpeciesEn());
@@ -2831,15 +2905,15 @@ function buildGrid(containerId, team){
       const en = entry ? entry.n : null;
       const stoneSlug = en ? MEGA_STONE[en] : null;
       if(stoneSlug){
-        if(slot.item !== stoneSlug) setItem(stoneSlug);
+        if(slot.item !== stoneSlug) setItem(stoneSlug, true); // confirmed — the name itself proves it
         refreshItemUsageHint(en);
         return;
       }
       const list = en ? ITEM_DB[en] : null;
       if(list && !list.some(a=>a.s===slot.item)){
-        setItem(list[0].s);
+        setItem(list[0].s, false); // unconfirmed top-usage guess, not an observed held item
       }else if(!list){
-        setItem(null);
+        setItem(null, false);
       }
       refreshItemUsageHint(en);
     }
@@ -2851,12 +2925,17 @@ function buildGrid(containerId, team){
       const found = DEXMAP[rawLower] || DEXMAP[raw];
       if(found){
         t1Sel.value = found.t1||''; t2Sel.value = found.t2||''; spdInput.value = found.s??'';
-        // Don't snap English input to its Korean name the instant it exactly matches a
-        // shorter species — if a longer variant (e.g. "Meganium" -> "Meganium-Mega") shares
-        // this prefix, the user may still be mid-typing it by hand, and snapping now would
-        // corrupt the rest of their keystrokes (Korean typing is unaffected: the value already
-        // equals found.kr in that case, so this branch is a no-op for it either way).
-        const hasLongerVariant = raw.length>0 && DEX.some(([n])=> n.length>raw.length && n.toLowerCase().startsWith(rawLower));
+        // Don't snap input to its Korean name the instant it exactly matches a shorter
+        // species — if a longer variant shares this prefix, the user may still be mid-typing
+        // it by hand, and forcibly reassigning .value now (even to an unchanged string) resets
+        // the cursor and races with the next keystroke, silently eating it. This applies to
+        // English prefixes ("Meganium" -> "Meganium-Mega") AND Korean ones: multi-word forme
+        // names like "루가루암 황혼의 모습" or "캐스퐁 태양의 모습" have the base species' own
+        // complete Korean name ("루가루암") as a real prefix, unlike single-token forme names
+        // (e.g. "워시로토무") where no shorter string is ever itself a complete match.
+        const hasLongerVariant = raw.length>0 && DEX.some(([n,kr])=>
+          (n.length>raw.length && n.toLowerCase().startsWith(rawLower)) ||
+          (kr.length>raw.length && kr.startsWith(raw)));
         // never overwrite the input's value while a Korean syllable is still mid-composition —
         // that races with the IME's own pending commit and produces duplicated/garbled text.
         if(!hasLongerVariant && !nameAC.isComposing() && nameInput.value !== found.kr) nameInput.value = found.kr;
@@ -2865,6 +2944,21 @@ function buildGrid(containerId, team){
       slot.t1 = t1Sel.value; slot.t2 = t2Sel.value; slot.speed = spdInput.value?Number(spdInput.value):null;
       syncBadges(); refreshAbilityOptions(); refreshItemField(); recompute();
       nameAC.update();
+    });
+    // The input handler above withholds the Korean auto-snap while a longer variant (e.g.
+    // "-Mega") still shares the typed prefix, so it doesn't corrupt mid-typing. Losing focus
+    // is the unambiguous "the user is done typing" signal, so finalize the snap here — this
+    // covers someone who deliberately stops at the short name (e.g. types "Venusaur" and tabs
+    // away without ever typing "-Mega").
+    nameInput.addEventListener('blur', ()=>{
+      const raw = nameInput.value.trim();
+      const found = DEXMAP[raw.toLowerCase()] || DEXMAP[raw];
+      if(found && nameInput.value !== found.kr){
+        nameInput.value = found.kr;
+        slot.name = found.kr;
+        syncBadges(); refreshAbilityOptions(); refreshItemField(); recompute();
+        nameAC.update();
+      }
     });
     nameAC.update();
     t1Sel.addEventListener('change', ()=>{ slot.t1=t1Sel.value; syncBadges(); recompute(); });
@@ -2877,9 +2971,11 @@ function buildGrid(containerId, team){
       const slug = ITEM_LOOKUP[raw] || ITEM_LOOKUP[raw.toLowerCase()];
       if(slug){
         slot.item = slug;
+        slot.itemUserSet = true; // explicitly typed — confirmed, not a guess
         if(!itemAC.isComposing() && itemInput.value !== ALL_ITEMS_DB[slug].ko) itemInput.value = ALL_ITEMS_DB[slug].ko;
       }else{
         slot.item = null;
+        slot.itemUserSet = false;
       }
       refreshItemUsageHint(currentSpeciesEn());
       recompute();
@@ -3064,25 +3160,25 @@ function renderPickRow(){
   const myList = myTeam.filter(s=>s.name && s.t1);
   const oppList = oppTeam.filter(s=>s.name && s.t1);
   if(myList.length===0 && oppList.length===0){ el.innerHTML=''; return; }
-  const chips = (list, side) => list.map(s=>
-    `<button type="button" class="pchip ${s.picked?'active':''}" data-side="${side}" data-name="${s.name}">${s.name}</button>`
-  ).join('');
+  const chips = (list, side) => list.map(s=>{
+    const orderBadge = s.picked ? `<span class="pchip-order">${s.picked}</span>` : '';
+    return `<button type="button" class="pchip ${s.picked?'active':''}" data-side="${side}" data-name="${s.name}">${orderBadge}${s.name}</button>`;
+  }).join('');
   el.innerHTML = `
     <div class="survival-row">
-      <div class="survival-group"><div class="survival-label">내 팀 — 실제 픽한 3마리 (클릭해서 선택/해제)</div><div class="fchip-row">${chips(myList,'my')}</div></div>
-      <div class="survival-group"><div class="survival-label">상대 팀 — 실제 픽한 3마리 (클릭해서 선택/해제)</div><div class="fchip-row">${chips(oppList,'opp')}</div></div>
+      <div class="survival-group"><div class="survival-label">내 팀 — 실제 픽한 3마리 (클릭한 순서 = 배틀 순서, 다시 클릭하면 해제)</div><div class="fchip-row">${chips(myList,'my')}</div></div>
+      <div class="survival-group"><div class="survival-label">상대 팀 — 실제 픽한 3마리 (클릭한 순서 = 배틀 순서, 다시 클릭하면 해제)</div><div class="fchip-row">${chips(oppList,'opp')}</div></div>
     </div>`;
   el.querySelectorAll('.pchip').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const team = btn.dataset.side==='my' ? myTeam : oppTeam;
       const slot = team.find(s=>s.name===btn.dataset.name);
       if(!slot) return;
-      if(!slot.picked && team.filter(s=>s.picked).length>=3){
+      if(!togglePick(team, slot)){
         btn.classList.add('shake');
         setTimeout(()=>btn.classList.remove('shake'), 350);
         return;
       }
-      slot.picked = !slot.picked;
       buildGrid(btn.dataset.side==='my' ? 'my-grid' : 'opp-grid', team);
       recompute();
     });
@@ -3385,6 +3481,10 @@ const MEGA_STONE = {"Abomasnow-Mega":"abomasite","Absol-Mega":"absolite","Aeroda
 function canHoldMegaStone(o, megaEn){
   const requiredStone = MEGA_STONE[megaEn];
   if(!requiredStone) return true;
+  // an auto-filled top-usage guess isn't an observed held item — team preview never reveals
+  // it, so only a user-confirmed item (typed, chip-clicked, or a name that itself proves the
+  // stone) can rule a mega candidate out.
+  if(!o.itemUserSet) return true;
   return !o.item || o.item === requiredStone;
 }
 
@@ -3491,7 +3591,16 @@ function computeOppComboForecast(){
         });
         const avgSynergy = dataPairs ? synergySum/dataPairs : 0;
         const popularity = trio.reduce((sum,m)=> sum + (m.en && USAGE_DB[m.en]!=null ? USAGE_DB[m.en] : 0), 0) / 3;
-        combos.push({ trio, avgSynergy, popularity, hasData: avgSynergy>0, score: avgSynergy*10 + popularity*0.3 });
+        // predicted lead within this trio: whichever member has the highest real Smogon
+        // lead-rate (lead_raw/team_raw for its home tier — see LEAD_DB comment above), not
+        // just overall popularity, since some mons (hazard setters, speed control) lead far
+        // more often than their general usage would suggest.
+        let leadPick = null;
+        trio.forEach(m=>{
+          const pct = m.en && LEAD_DB[m.en]!=null ? LEAD_DB[m.en] : null;
+          if(pct!=null && (!leadPick || pct>leadPick.pct)) leadPick = { mon:m, pct };
+        });
+        combos.push({ trio, avgSynergy, popularity, leadPick, hasData: avgSynergy>0, score: avgSynergy*10 + popularity*0.3 });
       }
     }
   }
@@ -3516,16 +3625,22 @@ function renderOppComboForecast(){
     const monsHtml = c.trio.map(m=>{
       const best = bestMegaFor(m.slot, myFilled);
       const megaTag = best ? `<div class="combo-mega-tag">메가진화 예상 → ${best.megaKr}</div>` : '';
-      return `<div class="combo-mon">
-        <div class="combo-mon-name">${m.slot.name}</div>
+      const isLead = c.leadPick && c.leadPick.mon===m;
+      const leadTag = isLead ? `<div class="combo-lead-tag">예상 선발 · 리드 비율 ${c.leadPick.pct.toFixed(1)}%</div>` : '';
+      return `<div class="combo-mon${isLead?' lead':''}">
+        <div class="combo-mon-name">${m.slot.name}${isLead?' <span class="lead-badge">LEAD</span>':''}</div>
         <div class="badges">${badgeHTML(m.slot.t1, m.slot.t2)}</div>
+        ${leadTag}
         ${megaTag}
       </div>`;
     }).join('');
+    const leadNote = c.leadPick
+      ? `<div class="combo-meta">예상 선발: <b>${c.leadPick.mon.slot.name}</b> (같은 팀에 있을 때 실제로 리드로 나온 비율 ${c.leadPick.pct.toFixed(1)}% — 이 조합 내에서 가장 높음) · 팀메이트 시너지 ${c.avgSynergy.toFixed(1)}% · 인기도 지수 ${c.popularity.toFixed(0)}</div>`
+      : `<div class="combo-meta">팀메이트 시너지 ${c.avgSynergy.toFixed(1)}% · 인기도 지수 ${c.popularity.toFixed(0)} · 이 조합엔 리드 실사용 데이터가 없어요</div>`;
     html += `<div class="combo-card">
       <div class="combo-rank">예상 조합 ${i+1}</div>
       ${monsHtml}
-      <div class="combo-meta">팀메이트 시너지 ${c.avgSynergy.toFixed(1)}% · 인기도 지수 ${c.popularity.toFixed(0)}</div>
+      ${leadNote}
     </div>`;
   });
   html += `</div>`;
@@ -3673,7 +3788,7 @@ document.getElementById('clear-my').addEventListener('click', ()=>{
   buildGrid('my-grid', myTeam); recompute();
 });
 document.getElementById('clear-opp').addEventListener('click', ()=>{
-  oppTeam = Array.from({length:6},()=>({name:"",t1:"",t2:"",speed:null,picked:false,fainted:false,ability:null,item:null,moves:[null,null,null,null]}));
+  oppTeam = Array.from({length:6},()=>({name:"",t1:"",t2:"",speed:null,picked:false,fainted:false,ability:null,item:null,itemUserSet:false,moves:[null,null,null,null]}));
   myTeam.forEach(s=>{ s.picked=false; s.fainted=false; });
   myHazards = {sr:false,spikes:0,tspikes:0,web:false};
   oppHazards = {sr:false,spikes:0,tspikes:0,web:false};
